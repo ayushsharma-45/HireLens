@@ -1,0 +1,10 @@
+streamlit
+pymupdf
+scikit-learn
+xgboost
+sentence-transformers
+torch
+torchvision
+joblib
+pandas
+numpy
