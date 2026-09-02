@@ -1,5 +1,7 @@
 # AI Resume–Job Matching & Candidate Ranking Platform
 
+LIVE DEMO -> https://ai-resume-job-matcher-by-ayush-sharma-0045.streamlit.app/
+
 An AI-powered resume screening and candidate ranking system that matches resumes against job descriptions using semantic embeddings, NLP-based skill extraction, TF-IDF similarity, and an XGBoost model.
 
 The platform can analyze a single resume against a job description or rank multiple candidates for the same role while providing explainable matching evidence and skill gaps.
