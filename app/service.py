@@ -215,29 +215,10 @@ def session(cmd: dict, x_workspace: str = Header()):
 @api.post("/api/review", dependencies=[Depends(authorized)], include_in_schema=False)
 def tools(cmd: dict, x_workspace: str = Header()):
     with workspace(x_workspace, False) as w:
-        s = w.state
-        rows = s["results"].get(s["mode"], {}).get("rows", [])
-        row = m.current(s)
-        if (
-            not row
-            or cmd.get("id") != row["id"]
-            or cmd.get("revision") != s["revision"]
-        ):
-            raise HTTPException(409, "Results changed. Reopen this review.")
-        a = cmd.get("action")
-        if a == "audit":
-            return review.audit(m, s, row)
-        if a == "simulate":
-            return review.simulate(m, s, row, str(cmd.get("example", "")))
-        if a == "duplicates":
-            return review.duplicates(s["docs"][s["mode"]], m.text_pages)
-        if a == "rerank":
-            return review.rerank(m, s, rows)
-        if a == "compare":
-            return review.comparison(m, s, rows)
-        if a in ("feedback", "label", "train", "erase"):
-            return learning.handle(m.store(), s, row, cmd)
-        raise HTTPException(400, "Unknown review action.")
+        try:
+            return review.dispatch(m, w.state, cmd)
+        except review.StaleReview as exc:
+            raise HTTPException(409, str(exc)) from exc
 
 
 class Resume(BaseModel):
