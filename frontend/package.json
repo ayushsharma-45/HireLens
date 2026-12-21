@@ -1,0 +1,17 @@
+{
+  "name": "hirelens",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --format=esm --minify --external:/assets/* --outfile=dist/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true
+}

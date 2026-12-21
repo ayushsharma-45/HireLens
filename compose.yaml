@@ -1,0 +1,62 @@
+name: hirelens
+x-common: &common
+  MATCHER_DATABASE_URL: postgresql://hirelens:${POSTGRES_PASSWORD:?Run python docker_setup.py}@db:5432/hirelens
+  MATCHER_DATA_KEY: ${MATCHER_DATA_KEY:?Run python docker_setup.py}
+  MATCHER_CELERY_URL: redis://broker:6379/0
+  HIRELENS_OCR_LANG: ${HIRELENS_OCR_LANG:-eng}
+x-service: &service
+  build: .
+  restart: unless-stopped
+  environment: *common
+  volumes:
+    - model-cache:/cache
+  depends_on:
+    db:
+      condition: service_healthy
+    broker:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hirelens
+      POSTGRES_DB: hirelens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python docker_setup.py}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hirelens"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  broker:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  api:
+    <<: *service
+    environment:
+      <<: *common
+      HIRELENS_API_KEY: ${HIRELENS_API_KEY:?Run python docker_setup.py}
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 24
+  worker:
+    <<: *service
+    command: ["python","-m","celery","-A","jobs:celery","worker","--pool=solo","--concurrency=1","--loglevel=INFO"]
+  maintenance:
+    <<: *service
+    command: ["python","-m","celery","-A","jobs:celery","beat","-s","/tmp/lens-beat","--loglevel=INFO"]
+volumes:
+  pgdata:
+  model-cache:
+

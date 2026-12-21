@@ -1,0 +1,41 @@
+{
+  "source": "cnamuangtoun/resume-job-description-fit",
+  "version": "08978e21714984bb417547d2c0f9b477f5298163",
+  "previous": false,
+  "pairs": 7182,
+  "conflicts": 6,
+  "no_skills": 5,
+  "no_skills_balanced": 0,
+  "all_good": {
+    "jobs": 221,
+    "p5": 0.2404888069973459,
+    "random": 0.21918335086415994,
+    "max_possible": 0.40361990950226245,
+    "interval": [
+      0.1985161877443661,
+      0.286473664328503
+    ]
+  },
+  "all_good_or_potential": {
+    "jobs": 221,
+    "p5": 0.6122005253865512,
+    "random": 0.5297368324423781,
+    "max_possible": 0.9149321266968325,
+    "interval": [
+      0.5738542412015766,
+      0.6496252783642618
+    ]
+  },
+  "balanced": {
+    "jobs": 76,
+    "p5": 0.5884032999164578,
+    "random": 0.5,
+    "max_possible": 1.0,
+    "interval": [
+      0.548861085004177,
+      0.6284617794486215
+    ]
+  },
+  "balanced_100_draw_mean": 0.5894381265664158,
+  "evidence_only": true
+}

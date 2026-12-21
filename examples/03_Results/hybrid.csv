@@ -1,0 +1,17 @@
+﻿role,rank,person,match_percent,credited,applied,selected,flags,skills
+Machine Learning Engineer,1,Isha Nair,81.14,8,7,8,,"Machine learning, Python, SQL, Pandas, scikit-learn, Docker, Git, Fluent English"
+Machine Learning Engineer,2,Nikhil Sen,66.78,7,6,8,Explicit exclusion,"Machine learning, Python, SQL, Pandas, scikit-learn, Git, Fluent English"
+Machine Learning Engineer,3,Arjun Dev,47.61,4,4,8,,"Python, SQL, Docker, Git"
+Machine Learning Engineer,4,Meera Shah,38.8,4,3,8,,"Python, SQL, Pandas, Fluent English"
+Machine Learning Engineer,5,Kabir Jain,34.2,8,0,8,List only,"Machine learning, Python, SQL, Pandas, scikit-learn, Docker, Git, Fluent English"
+Machine Learning Engineer,6,Aditi Rao,27.43,2,1,8,,"SQL, Fluent English"
+Machine Learning Engineer,7,Vivaan Patel,26.8,2,2,8,,"Python, SQL"
+Machine Learning Engineer,8,Riya Bose,0.0,0,0,8,,
+Data Analyst,1,Aditi Rao,80.46,8,6,8,,"SQL, Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics, Fluent English"
+Data Analyst,2,Meera Shah,69.74,7,6,8,,"SQL, Excel, Power BI, Pivot tables, Data visualization, Statistics, Fluent English"
+Data Analyst,3,Vivaan Patel,43.37,4,4,8,,"SQL, Excel, Power Query, Pivot tables"
+Data Analyst,4,Nikhil Sen,23.17,2,1,8,,"SQL, Fluent English"
+Data Analyst,5,Isha Nair,22.62,2,1,8,,"SQL, Fluent English"
+Data Analyst,6,Arjun Dev,17.16,1,1,8,,SQL
+Data Analyst,7,Kabir Jain,13.0,2,0,8,List only,"SQL, Fluent English"
+Data Analyst,8,Riya Bose,0.0,0,0,8,,

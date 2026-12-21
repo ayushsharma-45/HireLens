@@ -1,0 +1,49 @@
+{
+  "commit": "aecf57b0a91a73e5f0657710c6a2050141e08d0c",
+  "split": "existing test",
+  "jobs": 66,
+  "pairs": 660,
+  "jobs_without_applied_evidence": 3,
+  "hybrid": {
+    "precision_at_5": 0.5803030303030302,
+    "recall_at_5": 0.5803030303030302,
+    "ndcg_at_5": 0.5930660860359743
+  },
+  "preview": {
+    "precision_at_5": 0.5681818181818181,
+    "recall_at_5": 0.5681818181818181,
+    "ndcg_at_5": 0.5718989761117357
+  },
+  "preview_minus_hybrid": {
+    "precision_at_5": {
+      "difference": -0.012121212121212118,
+      "ci95": [
+        -0.030303030303030304,
+        0.006060606060606064
+      ],
+      "wins": 3,
+      "ties": 56,
+      "losses": 7
+    },
+    "recall_at_5": {
+      "difference": -0.012121212121212118,
+      "ci95": [
+        -0.030303030303030304,
+        0.006060606060606064
+      ],
+      "wins": 3,
+      "ties": 56,
+      "losses": 7
+    },
+    "ndcg_at_5": {
+      "difference": -0.021167109924238595,
+      "ci95": [
+        -0.04350985655421468,
+        -0.0011252429114666875
+      ],
+      "wins": 9,
+      "ties": 40,
+      "losses": 17
+    }
+  }
+}

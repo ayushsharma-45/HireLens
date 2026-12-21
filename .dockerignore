@@ -1,0 +1,15 @@
+.git
+.github
+.env*
+*.key
+*.log
+*.sqlite*
+**/__pycache__
+**/.ruff_cache
+.venv
+.streamlit
+frontend/node_modules
+qa
+
+ratings.csv
+private-reviews/

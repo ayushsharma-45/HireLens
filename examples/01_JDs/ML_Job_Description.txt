@@ -1,0 +1,33 @@
+FIELDSTONE RETAIL
+ENG 042
+Machine Learning Engineer
+Bengaluru    /    Hybrid    /    Full time    /    Demand forecasting
+INR 9-13 LPA
+ABOUT US
+Fieldstone Retail operates 140 neighbourhood stores. Separate teams maintain our Java
+checkout service, React storefront and AWS infrastructure. Staff can enrol in optional
+Salesforce workshops.
+ABOUT THE ROLE
+Plan how much stock each store should receive. Your first project will replace a single
+nationwide estimate with a weekly forecast for each store and product.
+REQUIRED SKILLS
+Python  |  SQL  |  Machine learning  |  Pandas
+scikit-learn  |  Docker  |  Git  |  Fluent English
+RESPONSIBILITIES
+01
+Build a training set from orders, returns and stock records. Keep later events out of the
+inputs for each forecast.
+02
+Compare each model with a simple baseline on the last eight weeks of orders. Investigate
+the stores with the largest errors.
+03
+Package the weekly run so another engineer can repeat it. Explain any major changes to
+the buying team.
+QUALIFICATIONS
+One to three years of relevant work or comparable project experience. We accept examples
+from employment, internships and independent projects.
+HOW TO APPLY
+Bring one example of a forecast that failed. Walk us through how you identified the cause and
+how you would detect it sooner next time.
+FICTIONAL JOB DESCRIPTION   /   FOR MODEL TESTING
+FIELDSTONE RETAIL    /    ENG 042

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Matcher · Ranking benchmark</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f3ef;--muted:#b1b1af;--edge:#353534;--hot:#ff8c53;--panel:#191919}
+*{box-sizing:border-box}body{margin:0;background:#101011;color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1072px;padding:28px 32px 46px;margin:auto}header,.row,.pair,.brand,nav{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:19px;border-bottom:1px solid var(--edge)}.brand{font-weight:650;font-size:17px;letter-spacing:-.35px}.brand svg{color:var(--hot)}header span,small,footer{color:var(--muted);font-size:13px}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.8px;line-height:1.24}h2{font-size:17px;letter-spacing:-.3px}p{color:var(--muted);max-width:80ch;margin-top:5px}b,strong{color:var(--ink)}section{margin-top:26px}
+nav{gap:2px;flex-wrap:wrap;background:#1c1c1c;padding:4px;border:1px solid var(--edge);border-radius:10px}
+button{background:none;color:var(--muted);border:none;padding:7px 13px;border-radius:6px;cursor:pointer;font-weight:600;font-family:inherit;font-size:14px}
+button:hover{color:white}button[aria-pressed=true]{background:#38302a;color:#ffa276;box-shadow:inset 0 0 0 1px #684533}
+button:focus-visible,a:focus-visible{outline:2px solid #ffb087;outline-offset:3px}
+.box{border-radius:14px;background:var(--panel);border:1px solid var(--edge);overflow:hidden}
+.chart{margin-top:18px;padding:20px 24px}.chart .row{border-bottom:1px solid var(--edge);padding-bottom:15px;margin-bottom:12px}
+.line{display:grid;grid-template-columns:180px minmax(95px,1fr) 60px;gap:13px;align-items:center;min-height:43px}
+.line>span:first-child{font-weight:500} .value{font-weight:650;text-align:right;letter-spacing:.2px}
+.track{background:#303031;position:relative;height:12px;border-radius:3px}
+.track div{background:var(--color);height:100%;border-radius:3px}
+.track::after{position:absolute;content:"";height:22px;width:0;border-left:1px dashed #ede6dbb5;top:-5px;left:50%}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.scale span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.axis{min-height:28px}.scale{position:relative}
+.hint{font-size:13px;color:var(--muted);padding-top:12px}.eyebrow{color:var(--hot);font-size:11px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase;margin-bottom:7px}
+.pair{align-items:stretch;margin-top:18px;gap:18px}.note{flex:1;padding:19px 22px}.note p{font-size:14px}
+#tbl{margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}
+th,td{padding:11px 18px;text-align:right;border-bottom:1px solid #313132}th:first-child,td:first-child{text-align:left;width:36%}th{color:var(--muted);font-size:12px;font-weight:500}tr:last-child td{border-bottom:0}tbody tr:hover{background:#222224}
+summary{font-weight:600;cursor:pointer;padding:14px 18px}details{margin-top:15px}
+footer{border-top:1px solid var(--edge);margin-top:28px;padding-top:15px}a{color:#ffab80}
+@media(max-width:680px){main{padding:18px 15px 32px}.pair{display:block}.note+.note{margin-top:12px}h1{font-size:24px}.chart,.note{padding:16px}.line{grid-template-columns:minmax(96px,1fr) 58px;gap:6px;margin-bottom:13px;min-height:30px}.track{grid-row:2;grid-column:1/-1;height:9px}.scale{grid-column:1/-1}.track::after{height:15px;top:-3px}.chart .row{gap:10px}.axis{margin-bottom:0;min-height:15px}.line span{font-size:14px}th,td{padding:10px 5px;font-size:12px}th:first-child,td:first-child{padding-left:10px;width:34%}button{padding:7px 10px}small{font-size:12px}header span{display:none}}
+@media print{body{background:#fff;color:#101011;--muted:#424242;--edge:#aaa;--panel:white;--ink:#101011;--hot:#9a3c10}nav,details{display:none}.box{break-inside:avoid}main{padding:0}.track{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main><p><strong>Archived comparison.</strong> The current scorer reached 58.03% Precision@5 and 0.593 NDCG@5. All interactive figures below cover the previous release.</p>
+<header><div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M3 5h19M3 13h13M3 21h7"/></g></svg>Resume Matcher <small>/ &nbsp;HR edition</small></div><span>DEC 2026 &nbsp; · &nbsp; OFFLINE REPORT</span></header>
+<section class="row"><div><h1>Previous ranking study</h1><p id="scope" aria-live="polite"></p></div>
+<nav aria-label="Seniority"><button aria-pressed="true">All jobs</button><button>Junior</button><button>Mid</button><button>Senior</button></nav></section>
+<section class="box chart"><div class="row"><h2 id="label">Ranking quality</h2>
+<nav aria-label="Ranking metric"><button aria-pressed="true">NDCG@5</button><button>Precision@5</button><button>Recall@5</button></nav></div>
+<div id="graph" aria-live="polite"></div>
+<p class="hint" id="explain"></p></section>
+<div class="pair">
+<article class="box note"><div class="eyebrow">All 66 test jobs</div><h2>Keywords beat the app</h2><p>On average, the app put <b>2.24</b> labeled matches in its first five, versus <b>2.64</b> for simple keyword overlap. A random ordering averages 2.50 in these balanced pools.</p></article>
+<article class="box note"><div class="eyebrow">Model check</div><h2>Why both experiments stayed offline</h2><p>The unconstrained model scored lower on <b>655 of 660</b> inputs when only skill coverage rose. The constrained model avoided that behavior, but its lead over keywords was inconclusive.</p></article>
+</div>
+<section><div class="row"><h2>Head-to-head with keyword overlap</h2><small>All jobs · NDCG@5 · 95% paired intervals</small></div>
+<div class="box" id="tbl"><table><thead><tr><th>Method</th><th>Wins / ties / losses</th><th>Mean gap</th><th>Interval</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="hint">Positive gaps favor the method. An interval spanning zero leaves the direction uncertain. Intervals use 10,000 resamples of whole jobs.</p>
+<details class="box"><summary id="roles">Inspect the 22 job titles</summary><table><thead><tr><th>Job title</th><th>HR model</th><th>Keywords</th><th>Constrained</th></tr></thead><tbody id="jobrows"></tbody></table></details>
+</section>
+<footer>Each held-out job has ten resumes and five positive labels. The researchers used five annotators, with independent review by all five on a subset. These results measure agreement with those labels on English IT roles. They cannot establish job performance or fairness. The skill check varies one input between its test quartiles while holding the others fixed. Real resume edits can affect several inputs.
+<br><br><a href="https://doi.org/10.1109/ACCESS.2026.3709651">Study</a> &nbsp; / &nbsp; <a href="https://github.com/helenaceovic/Multiview-Job-Resume-Matching-with-Contrastive-Learning/tree/aecf57b0a91a73e5f0657710c6a2050141e08d0c">Source release</a> &nbsp; / &nbsp; Reproduce with <code>python -m evaluation.run</code> in the benchmark project.</footer>
+</main>
+<script>
+const data={"jobs":[["UI/UX Designer","Junior",[0.51188862,0.6,0.6],[0.65480866,0.6,0.6],[0.36713322,0.44444444,0.44444444]],["Software Architect","Senior",[0.30078518,0.4,0.4],[0.2890293,0.4,0.4],[0.5,0.5,0.5]],["QA Engineer","Senior",[0.34519134,0.4,0.4],[0.51477144,0.6,0.6],[0.42857143,0.42857143,0.42857143]],["Cloud Engineer","Senior",[0.33916021,0.2,0.2],[0.50301557,0.6,0.6],[0.55555556,0.55555556,0.55555556]],["Frontend Developer","Mid",[0.31564845,0.4,0.4],[0.49125969,0.6,0.6],[0.34840381,0.4,0.4]],["Product Manager","Mid",[0.13120508,0.2,0.2],[0.25705015,0.33333333,0.33333333],[0.75909114,0.8,0.8]],["QA Engineer","Junior",[0.55314647,0.4,0.4],[0.67701174,0.6,0.6],[0.77657324,0.7,0.7]],["Python Developer","Mid",[0.36005461,0.4,0.4],[0.64737702,0.6,0.6],[0.28571429,0.28571429,0.28571429]],["Business Analyst","Mid",[0.21398626,0.2,0.2],[0.78601374,0.8,0.8],[0.56054076,0.52,0.52]],["Project Manager","Senior",[0.66083979,0.8,0.8],[0.30078518,0.4,0.4],[0.66666667,0.66666667,0.66666667]],["Frontend Developer","Junior",[0.06560254,0.1,0.1],[0.30078518,0.4,0.4],[0.4,0.4,0.4]],["Full Stack Developer","Mid",[0.34519134,0.4,0.4],[0.33916021,0.2,0.2],[0.625,0.625,0.625]],["Data Analyst","Senior",[0.38356637,0.4,0.4],[0.30821682,0.4,0.4],[0.57142857,0.57142857,0.57142857]],["QA Engineer","Mid",[0.27727343,0.4,0.4],[0.85393165,0.8,0.8],[0.47202842,0.57142857,0.57142857]],["Software Architect","Junior",[0.86879492,0.8,0.8],[0.67701174,0.6,0.6],[0.71719873,0.7,0.7]],["Mobile App Developer","Junior",[0.63994539,0.6,0.6],[0.85104882,0.8,0.8],[0.51818228,0.6,0.6]],["Project Manager","Junior",[0.49125969,0.6,0.6],[0.42565715,0.5,0.5],[0.66083979,0.8,0.8]],["UI/UX Designer","Senior",[0.52963472,0.6,0.6],[0.47779692,0.4,0.4],[0.44444444,0.44444444,0.44444444]],["IT Security Analyst","Mid",[0.21398626,0.2,0.2],[0.62818951,0.6,0.6],[0.6,0.6,0.6]],["Cloud Engineer","Mid",[0.33916021,0.2,0.2],[1.0,1.0,1.0],[0.83333333,0.83333333,0.83333333]],["DevOps Engineer","Junior",[0.8304199,0.8,0.8],[0.61874901,0.5,0.5],[0.86783204,0.84,0.84]],["Product Manager","Senior",[0.14606835,0.2,0.2],[0.47036528,0.4,0.4],[0.5,0.5,0.5]],["Business Analyst","Junior",[0.1695801,0.2,0.2],[0.55314647,0.4,0.4],[0.74465513,0.65714286,0.65714286]],["Mobile App Developer","Mid",[0.72272657,0.6,0.6],[0.33785153,0.4,0.4],[0.44444444,0.44444444,0.44444444]],["Python Developer","Senior",[0.55314647,0.4,0.4],[1.0,1.0,1.0],[0.57142857,0.57142857,0.57142857]],["Cloud Engineer","Junior",[0.72272657,0.6,0.6],[0.61643363,0.6,0.6],[0.36594394,0.32,0.32]],["Cyber Security Specialist","Senior",[0.34519134,0.4,0.4],[0.31564845,0.4,0.4],[0.39935082,0.42857143,0.42857143]],["Data Scientist","Mid",[0.33916021,0.2,0.2],[0.47036528,0.4,0.4],[0.62045443,0.6,0.6]],["Machine Learning Engineer","Mid",[0.48522856,0.4,0.4],[0.27727343,0.4,0.4],[0.29592178,0.32,0.32]],["System Administrator","Junior",[0.8304199,0.8,0.8],[0.78601374,0.8,0.8],[0.70209765,0.6,0.6]],["DevOps Engineer","Senior",[0.72272657,0.6,0.6],[0.66083979,0.8,0.8],[0.5,0.5,0.5]],["Product Manager","Junior",[0.52963472,0.6,0.6],[0.69921482,0.6,0.6],[0.66666667,0.66666667,0.66666667]],["Data Analyst","Mid",[0.85393165,0.8,0.8],[0.21398626,0.2,0.2],[0.56560254,0.6,0.6]],["Mobile App Developer","Senior",[0.72272657,0.6,0.6],[0.55314647,0.4,0.4],[0.42857143,0.42857143,0.42857143]],["DevOps Engineer","Mid",[0.50874031,0.4,0.4],[0.86136329,0.8,0.8],[0.5,0.5,0.5]],["Data Analyst","Junior",[0.85393165,0.8,0.8],[0.84217577,0.8,0.8],[0.76110154,0.7,0.7]],["Frontend Developer","Senior",[0.31564845,0.4,0.4],[0.21398626,0.2,0.2],[0.57142857,0.57142857,0.57142857]],["Software Architect","Mid",[0.55314647,0.4,0.4],[0.34519134,0.4,0.4],[1.0,1.0,1.0]],["IT Security Analyst","Junior",[0.42552441,0.4,0.4],[0.86136329,0.8,0.8],[0.85393165,0.8,0.8]],["C++ Developer","Mid",[0.49125969,0.6,0.6],[0.13120508,0.2,0.2],[0.375,0.375,0.375]],["Full Stack Developer","Senior",[0.13863671,0.2,0.2],[0.33916021,0.2,0.2],[0.5,0.5,0.5]],["Cyber Security Specialist","Mid",[0.48522856,0.4,0.4],[0.06560254,0.1,0.1],[0.48181772,0.4,0.4]],["C++ Developer","Senior",[0.34519134,0.4,0.4],[0.14895118,0.2,0.2],[0.2,0.2,0.2]],["Cyber Security Specialist","Junior",[0.55314647,0.4,0.4],[0.68435155,0.6,0.6],[0.86879492,0.8,0.8]],["Embedded Systems Engineer","Senior",[0.14606835,0.2,0.2],[0.65480866,0.6,0.6],[0.57142857,0.57142857,0.57142857]],["System Administrator","Mid",[0.48522856,0.4,0.4],[0.55083109,0.5,0.5],[0.16666667,0.16666667,0.16666667]],["Data Engineer","Junior",[0.1695801,0.2,0.2],[0.29790235,0.4,0.4],[0.70209765,0.6,0.6]],["System Administrator","Senior",[0.14606835,0.2,0.2],[0.34519134,0.4,0.4],[0.42857143,0.42857143,0.42857143]],["Java Developer","Senior",[0.0,0.0,0.0],[0.68435155,0.6,0.6],[0.5,0.5,0.5]],["Java Developer","Mid",[0.49125969,0.6,0.6],[0.65480866,0.6,0.6],[0.5,0.5,0.5]],["C++ Developer","Junior",[0.34519134,0.4,0.4],[0.50301557,0.6,0.6],[0.44444444,0.44444444,0.44444444]],["Data Engineer","Senior",[0.38125099,0.5,0.5],[0.65480866,0.6,0.6],[0.6,0.6,0.6]],["UI/UX Designer","Mid",[0.27727343,0.4,0.4],[0.35262298,0.4,0.4],[0.2,0.2,0.2]],["Project Manager","Mid",[0.36005461,0.4,0.4],[0.44685353,0.6,0.6],[0.55555556,0.55555556,0.55555556]],["Java Developer","Junior",[0.69921482,0.6,0.6],[0.86879492,0.8,0.8],[0.625,0.625,0.625]],["IT Security Analyst","Senior",[0.30078518,0.4,0.4],[0.14606835,0.2,0.2],[0.33333333,0.33333333,0.33333333]],["Data Scientist","Junior",[0.68435155,0.6,0.6],[0.72272657,0.6,0.6],[0.77657324,0.7,0.7]],["Embedded Systems Engineer","Junior",[0.63994539,0.6,0.6],[0.38356637,0.4,0.4],[0.23106119,0.33333333,0.33333333]],["Machine Learning Engineer","Junior",[0.38356637,0.4,0.4],[0.48522856,0.4,0.4],[0.73566408,0.68,0.68]],["Data Scientist","Senior",[0.34519134,0.4,0.4],[0.47036528,0.4,0.4],[0.5,0.5,0.5]],["Machine Learning Engineer","Senior",[0.50874031,0.4,0.4],[1.0,1.0,1.0],[0.48181772,0.4,0.4]],["Business Analyst","Senior",[0.31564845,0.4,0.4],[0.2890293,0.4,0.4],[0.5,0.5,0.5]],["Data Engineer","Mid",[0.49125969,0.6,0.6],[0.49125969,0.6,0.6],[0.6,0.6,0.6]],["Python Developer","Junior",[0.49125969,0.6,0.6],[0.46905661,0.6,0.6],[0.78280127,0.8,0.8]],["Embedded Systems Engineer","Mid",[0.78601374,0.8,0.8],[0.52963472,0.6,0.6],[0.76893881,0.66666667,0.66666667]],["Full Stack Developer","Junior",[0.69921482,0.6,0.6],[0.78832911,0.7,0.7],[0.62237726,0.54285714,0.54285714]]],"metrics":[{"keywords":{"precision_at_5":0.5277777777777779,"recall_at_5":0.5277777777777779,"ndcg_at_5":0.5278569551412537},"tfidf":{"precision_at_5":0.41818181818181827,"recall_at_5":0.41818181818181827,"ndcg_at_5":0.3919089953806642},"coverage":{"precision_at_5":0.45047619047619053,"recall_at_5":0.45047619047619053,"ndcg_at_5":0.45998444432451446},"hybrid":{"precision_at_5":0.44848484848484826,"recall_at_5":0.44848484848484826,"ndcg_at_5":0.4496610483799316},"experiment":{"precision_at_5":0.6787878787878788,"recall_at_5":0.6787878787878788,"ndcg_at_5":0.7055455436498},"constrained":{"precision_at_5":0.5457227032227032,"recall_at_5":0.5457227032227032,"ndcg_at_5":0.5530618291155175},"random_expectation":{"precision_at_5":0.5,"recall_at_5":0.5,"ndcg_at_5":0.5}},{"keywords":{"precision_at_5":0.5954545454545455,"recall_at_5":0.5954545454545455,"ndcg_at_5":0.6257450740078636},"tfidf":{"precision_at_5":0.6090909090909091,"recall_at_5":0.6090909090909091,"ndcg_at_5":0.5998328179100139},"coverage":{"precision_at_5":0.5553679653679654,"recall_at_5":0.5553679653679654,"ndcg_at_5":0.5710513511507945},"hybrid":{"precision_at_5":0.5318181818181817,"recall_at_5":0.5318181818181817,"ndcg_at_5":0.552652064675997},"experiment":{"precision_at_5":0.5818181818181819,"recall_at_5":0.5818181818181819,"ndcg_at_5":0.6082886198892163},"constrained":{"precision_at_5":0.6251767676767678,"recall_at_5":0.6251767676767678,"ndcg_at_5":0.6450440875481571}},{"keywords":{"precision_at_5":0.5060606060606061,"recall_at_5":0.5060606060606061,"ndcg_at_5":0.4878105177402837},"tfidf":{"precision_at_5":0.35454545454545455,"recall_at_5":0.35454545454545455,"ndcg_at_5":0.311824827865635},"coverage":{"precision_at_5":0.4010606060606061,"recall_at_5":0.4010606060606061,"ndcg_at_5":0.40737836719488174},"hybrid":{"precision_at_5":0.42727272727272736,"recall_at_5":0.42727272727272736,"ndcg_at_5":0.4330462442601618},"experiment":{"precision_at_5":0.6818181818181818,"recall_at_5":0.6818181818181818,"ndcg_at_5":0.7017282556188499},"constrained":{"precision_at_5":0.5256277056277056,"recall_at_5":0.5256277056277056,"ndcg_at_5":0.5253869860455711}},{"keywords":{"precision_at_5":0.4818181818181818,"recall_at_5":0.4818181818181818,"ndcg_at_5":0.4700152736756136},"tfidf":{"precision_at_5":0.29090909090909095,"recall_at_5":0.29090909090909095,"ndcg_at_5":0.26406934036634433},"coverage":{"precision_at_5":0.39499999999999996,"recall_at_5":0.39499999999999996,"ndcg_at_5":0.4015236146278671},"hybrid":{"precision_at_5":0.38636363636363646,"recall_at_5":0.38636363636363646,"ndcg_at_5":0.3632848362036357},"experiment":{"precision_at_5":0.7727272727272729,"recall_at_5":0.7727272727272729,"ndcg_at_5":0.8066197554413336},"constrained":{"precision_at_5":0.4863636363636364,"recall_at_5":0.4863636363636364,"ndcg_at_5":0.48875441375282375}}],"pairs":{"hybrid":{"difference":-0.0781959067613222,"ci95":[-0.14346507212850731,-0.014811248490981707],"wins":27,"ties":1,"losses":38},"constrained":{"difference":0.025204873974263707,"ci95":[-0.031929541645084054,0.08213384427359878],"wins":36,"ties":0,"losses":30},"experiment":{"difference":0.17768858850854624,"ci95":[0.09376378548416646,0.26173989528905933],"wins":45,"ties":1,"losses":20}}};
+const lookup=id=>document.getElementById(id);
+const names={hybrid:'HR model',keywords:'Keyword overlap',constrained:'Constrained XGBoost',experiment:'Unconstrained XGBoost',coverage:'Skills only',tfidf:'Full-text TF-IDF'};
+const colors=['#ff8046','#f0d3bc','#8fbec5','#c0a8da','#908f91','#908f91'];
+const metrics=['ndcg_at_5','precision_at_5','recall_at_5'];
+const explanations=['NDCG@5 gives more credit for matches near the top. A perfect ordering scores 1.','Precision@5 measures the share of the top five labeled as matches.','Recall@5 measures the share of all labeled matches found in the top five. It equals Precision@5 here because each job has five matches.'];
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+let level=0,metric=0;
+const levels=['All','Junior','Mid','Senior'];
+function row(target,items){
+ const r=target.insertRow();items.forEach(v=>r.insertCell().textContent=v);
+}
+for(const k of ['hybrid','constrained','experiment']){
+ const comp=data.pairs[k];row(lookup('compare'),[names[k],[comp.wins,comp.ties,comp.losses].join(' / '),signed(comp.difference),comp.ci95.map(signed).join(' to ')]);
+}
+function render(){
+ const fmt=x=>metric?(x*100).toFixed(1)+'%':x.toFixed(3);
+ const jobs=data.jobs.filter(p=>!level||p[1]===levels[level]);
+ lookup('scope').textContent=jobs.length+' held-out '+(level?levels[level].toLowerCase()+'-level ':'')+'jobs  ·  '+jobs.length*10+' resume–job pairs  ·  22 IT roles';
+ lookup('label').textContent=['Ranking quality','Matches in the first five','Labeled matches retrieved'][metric];
+ const graph=lookup('graph');graph.replaceChildren();
+ Object.keys(names).forEach((k,i)=>{
+  const value=data.metrics[level][k][metrics[metric]];
+  const line=document.createElement('div');line.className='line';
+  line.innerHTML='<span></span><div class="track"><div></div></div><span class="value"></span>';
+  line.firstChild.textContent=names[k];line.lastChild.textContent=fmt(value);
+  const bar=line.querySelector('.track div');bar.style.width=value*100+'%';bar.style.setProperty('--color',colors[i]);graph.appendChild(line);
+ });
+ const axis=document.createElement('div');axis.className='line axis';
+ axis.innerHTML='<div></div><div class="scale"><span>0</span><span>Random · '+fmt(.5)+'</span><span>'+(metric?'100%':'1')+'</span></div>';
+ graph.append(axis);lookup('explain').textContent=explanations[metric];
+ const rows=lookup('jobrows');rows.replaceChildren();
+ lookup('roles').textContent='Inspect 22 titles  ·  '+levels[level]+'  ·  '+['NDCG@5','Precision@5','Recall@5'][metric];
+ for(const title of [...new Set(jobs.map(p=>p[0]))].sort()){
+   const subset=jobs.filter(p=>p[0]===title);
+   row(rows,[title,...[2,3,4].map(i=>fmt(subset.reduce((a,p)=>a+p[i][metric],0)/subset.length))]);
+ }
+}
+document.querySelectorAll('nav').forEach((nav,n)=>[...nav.children].forEach((btn,i)=>btn.onclick=()=>{
+ [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
+ if(n)metric=i;else level=i;render();
+}));render();
+</script>
+</body></html>

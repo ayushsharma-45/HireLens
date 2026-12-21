@@ -1,0 +1,7 @@
+{
+  "job": "Required skills: Python, SQL, Docker",
+  "resumes": [
+    {"id":"cv_101","text":"Built Python pipelines using SQL for 24 stores."},
+    {"id":"cv_102","text":"Skills: Python, Docker."}
+  ]
+}

@@ -1,0 +1,397 @@
+split,job,title,level,n,skills,status,keywords_precision_at_5,keywords_recall_at_5,keywords_ndcg_at_5,tfidf_precision_at_5,tfidf_recall_at_5,tfidf_ndcg_at_5,coverage_precision_at_5,coverage_recall_at_5,coverage_ndcg_at_5,hybrid_precision_at_5,hybrid_recall_at_5,hybrid_ndcg_at_5,experiment_precision_at_5,experiment_recall_at_5,experiment_ndcg_at_5,constrained_precision_at_5,constrained_recall_at_5,constrained_ndcg_at_5
+train,1009,DevOps Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,1058,Python Developer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,1106,C++ Developer,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,1117,Frontend Developer,Mid level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,1128,Project Manager,Mid level,10,12,fit_pool,,,,,,,,,,,,,,,,,,
+train,1152,Product Manager,Mid level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,1158,QA Engineer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,1188,Data Scientist,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,1241,Java Developer,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,1387,System Administrator,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,1406,Software Architect,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,1409,Business Analyst,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,1434,Business Analyst,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,1488,Business Analyst,Mid level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,1514,Frontend Developer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,1520,Business Analyst,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,1525,Data Analyst,Junior level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,1590,QA Engineer,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,1626,UI/UX Designer,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,1651,Mobile App Developer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,1653,QA Engineer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,1711,Cloud Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,1722,Python Developer,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,1727,UI/UX Designer,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,1821,Machine Learning Engineer,Senior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,1828,Java Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,1832,Python Developer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,1887,IT Security Analyst,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,1916,Data Analyst,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,1931,Mobile App Developer,Junior level,10,0,manual,,,,,,,,,,,,,,,,,,
+train,1936,Machine Learning Engineer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,1949,DevOps Engineer,Senior level,10,12,fit_pool,,,,,,,,,,,,,,,,,,
+train,1960,Java Developer,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,1964,Frontend Developer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,1998,Machine Learning Engineer,Mid level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,2040,Data Engineer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,2049,Frontend Developer,Junior level,10,0,manual,,,,,,,,,,,,,,,,,,
+train,2122,Mobile App Developer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,2127,Project Manager,Junior level,10,1,fit_pool,,,,,,,,,,,,,,,,,,
+train,2133,Embedded Systems Engineer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2139,Cloud Engineer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2160,Frontend Developer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,2169,Cyber Security Specialist,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,2290,DevOps Engineer,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2291,Cloud Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,2307,Cloud Engineer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2312,Mobile App Developer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2403,Embedded Systems Engineer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2424,Business Analyst,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2489,Data Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,2519,C++ Developer,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,2528,Java Developer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2535,Business Analyst,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,2545,Full Stack Developer,Senior level,10,13,fit_pool,,,,,,,,,,,,,,,,,,
+train,2584,C++ Developer,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,2612,IT Security Analyst,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,2638,Product Manager,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2654,Cloud Engineer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,2674,C++ Developer,Senior level,10,1,fit_pool,,,,,,,,,,,,,,,,,,
+train,2743,DevOps Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2753,Project Manager,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2771,Software Architect,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,2776,UI/UX Designer,Mid level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,2790,IT Security Analyst,Mid level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,2796,Data Engineer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,2824,Business Analyst,Junior level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,2827,Data Scientist,Mid level,10,16,fit_pool,,,,,,,,,,,,,,,,,,
+train,2832,DevOps Engineer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,2889,UI/UX Designer,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,2891,Project Manager,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,2894,UI/UX Designer,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,2964,Mobile App Developer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,3045,Cloud Engineer,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,3060,Embedded Systems Engineer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,3088,QA Engineer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,3143,Python Developer,Senior level,10,14,fit_pool,,,,,,,,,,,,,,,,,,
+train,3144,Product Manager,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,3170,Product Manager,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,3200,Project Manager,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,3266,Data Engineer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,3296,IT Security Analyst,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,3442,QA Engineer,Junior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,3536,Machine Learning Engineer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,3608,Software Architect,Senior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,3615,C++ Developer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,3621,Data Engineer,Senior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,3646,DevOps Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,3647,QA Engineer,Junior level,10,1,fit_pool,,,,,,,,,,,,,,,,,,
+train,3662,Software Architect,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,3664,Cyber Security Specialist,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,3677,Cyber Security Specialist,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,3697,Java Developer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,3705,Embedded Systems Engineer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,3724,Java Developer,Mid level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,3900,Software Architect,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,3925,UI/UX Designer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,3927,Data Scientist,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,3938,Software Architect,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,4006,IT Security Analyst,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,4044,Mobile App Developer,Junior level,10,12,fit_pool,,,,,,,,,,,,,,,,,,
+train,4111,Machine Learning Engineer,Mid level,10,12,fit_pool,,,,,,,,,,,,,,,,,,
+train,4119,Full Stack Developer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4164,System Administrator,Mid level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,4257,Business Analyst,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,4269,System Administrator,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4295,Embedded Systems Engineer,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,4335,Python Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,4432,Cyber Security Specialist,Mid level,10,1,fit_pool,,,,,,,,,,,,,,,,,,
+train,4456,Data Analyst,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,4483,Data Analyst,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,4502,Java Developer,Mid level,10,14,fit_pool,,,,,,,,,,,,,,,,,,
+train,4510,Full Stack Developer,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4527,C++ Developer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,4566,Machine Learning Engineer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,4593,Data Engineer,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,4608,Frontend Developer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,4644,System Administrator,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,4681,Frontend Developer,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,4733,Cloud Engineer,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,4750,Frontend Developer,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,4770,Frontend Developer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4811,Business Analyst,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4853,Mobile App Developer,Mid level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,4872,Java Developer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,4878,Software Architect,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,4899,Full Stack Developer,Junior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,4910,Product Manager,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,4946,DevOps Engineer,Senior level,10,13,fit_pool,,,,,,,,,,,,,,,,,,
+train,4981,Full Stack Developer,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,5002,Project Manager,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,5010,Cyber Security Specialist,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,5012,Business Analyst,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,5040,Data Analyst,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,5065,Software Architect,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,5073,IT Security Analyst,Mid level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,5088,Software Architect,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,5092,IT Security Analyst,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,5119,Data Scientist,Junior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,5272,Mobile App Developer,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,5279,UI/UX Designer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,5304,Data Engineer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5315,Data Scientist,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5325,Python Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5339,Data Analyst,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,5342,Embedded Systems Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,5345,Machine Learning Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,5351,Product Manager,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,5371,Data Scientist,Mid level,10,13,fit_pool,,,,,,,,,,,,,,,,,,
+train,5374,Cyber Security Specialist,Mid level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,5386,Data Analyst,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5462,Project Manager,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,5506,Business Analyst,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,5533,Python Developer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,5552,C++ Developer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,5557,C++ Developer,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,5563,IT Security Analyst,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,5564,System Administrator,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5573,System Administrator,Senior level,10,13,fit_pool,,,,,,,,,,,,,,,,,,
+train,5616,Python Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,5669,Project Manager,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,5741,Cloud Engineer,Senior level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,5915,Product Manager,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,5956,Project Manager,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,6050,QA Engineer,Senior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,6107,Embedded Systems Engineer,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,6138,Machine Learning Engineer,Senior level,10,12,fit_pool,,,,,,,,,,,,,,,,,,
+train,6139,UI/UX Designer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,6168,Data Analyst,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,6180,Product Manager,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,6378,System Administrator,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,6425,System Administrator,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,6464,Python Developer,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,6539,Frontend Developer,Mid level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,6573,Data Scientist,Mid level,10,13,fit_pool,,,,,,,,,,,,,,,,,,
+train,6617,Python Developer,Junior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,6635,Cloud Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,6663,UI/UX Designer,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,6718,Project Manager,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,6728,System Administrator,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,6753,System Administrator,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,6794,Software Architect,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,6862,QA Engineer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,6925,Cloud Engineer,Mid level,10,14,fit_pool,,,,,,,,,,,,,,,,,,
+train,6947,DevOps Engineer,Senior level,10,15,fit_pool,,,,,,,,,,,,,,,,,,
+train,6974,QA Engineer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,6977,Cyber Security Specialist,Junior level,10,1,fit_pool,,,,,,,,,,,,,,,,,,
+train,7049,QA Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,7126,DevOps Engineer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7201,Cloud Engineer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7209,Java Developer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7216,Cyber Security Specialist,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,7224,C++ Developer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,7227,Cyber Security Specialist,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,7252,Data Engineer,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,7304,Data Engineer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,7311,UI/UX Designer,Senior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,7396,Java Developer,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,7482,Data Analyst,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,7484,Product Manager,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,7537,Embedded Systems Engineer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7572,Data Analyst,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,7596,IT Security Analyst,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,7615,Mobile App Developer,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,7669,Full Stack Developer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,7735,Full Stack Developer,Senior level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,7755,Software Architect,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7868,Mobile App Developer,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,7924,C++ Developer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,7930,Machine Learning Engineer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,7932,Embedded Systems Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,7939,Full Stack Developer,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,8019,Data Engineer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,8041,QA Engineer,Mid level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,8062,Full Stack Developer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,8119,UI/UX Designer,Mid level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,8123,Data Scientist,Mid level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,8144,UI/UX Designer,Senior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,8177,Embedded Systems Engineer,Senior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,8239,QA Engineer,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,8350,IT Security Analyst,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,8359,C++ Developer,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,8397,Frontend Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,8428,Cyber Security Specialist,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,8433,Data Scientist,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,8454,Machine Learning Engineer,Junior level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,8491,Product Manager,Mid level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,8517,Data Analyst,Senior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,8541,System Administrator,Junior level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,8573,Cyber Security Specialist,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,8651,IT Security Analyst,Junior level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,8711,Software Architect,Senior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,8744,Full Stack Developer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,8787,Embedded Systems Engineer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,8886,Java Developer,Mid level,10,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,8953,Full Stack Developer,Junior level,10,14,fit_pool,,,,,,,,,,,,,,,,,,
+train,9004,Python Developer,Mid level,10,3,fit_pool,,,,,,,,,,,,,,,,,,
+train,9005,DevOps Engineer,Mid level,10,6,fit_pool,,,,,,,,,,,,,,,,,,
+train,9085,Data Engineer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,9179,Data Analyst,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,9280,Python Developer,Mid level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,9288,Product Manager,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,9317,Data Scientist,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,9320,Mobile App Developer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,9346,System Administrator,Senior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,9423,Full Stack Developer,Junior level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,9479,Frontend Developer,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,9565,Mobile App Developer,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,9666,Project Manager,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,9669,Data Scientist,Junior level,11,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,9689,DevOps Engineer,Mid level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,9701,Machine Learning Engineer,Senior level,10,10,fit_pool,,,,,,,,,,,,,,,,,,
+train,9727,Embedded Systems Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,9751,Cyber Security Specialist,Mid level,10,2,fit_pool,,,,,,,,,,,,,,,,,,
+train,9785,Cloud Engineer,Junior level,10,8,fit_pool,,,,,,,,,,,,,,,,,,
+train,9786,IT Security Analyst,Mid level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,9797,Data Scientist,Junior level,10,5,fit_pool,,,,,,,,,,,,,,,,,,
+train,9808,Product Manager,Senior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,9830,Data Engineer,Junior level,10,7,fit_pool,,,,,,,,,,,,,,,,,,
+train,9837,DevOps Engineer,Junior level,11,11,fit_pool,,,,,,,,,,,,,,,,,,
+train,9856,Java Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,9883,Machine Learning Engineer,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,9900,Project Manager,Mid level,10,4,fit_pool,,,,,,,,,,,,,,,,,,
+train,9928,C++ Developer,Junior level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+train,9935,Business Analyst,Mid level,10,9,fit_pool,,,,,,,,,,,,,,,,,,
+dev,1027,Mobile App Developer,Junior level,10,8,evaluated,0.8,0.8,0.80821682,0.8,0.8,0.85393165,0.86666667,0.86666667,0.91252995,0.6,0.6,0.49125969,0.2,0.2,0.14606835,0.36,0.36,0.32216279
+dev,1035,Java Developer,Senior level,10,8,evaluated,0.4,0.4,0.48522856,0.4,0.4,0.48522856,0.55,0.55,0.66485985,0.4,0.4,0.34519134,0.4,0.4,0.55314647,0.375,0.375,0.375
+dev,1053,Data Scientist,Senior level,10,7,evaluated,0.6,0.6,0.44685353,0.6,0.6,0.69921482,0.6,0.6,0.6695801,0.6,0.6,0.68435155,0.6,0.6,0.63994539,0.57142857,0.57142857,0.60064918
+dev,1319,DevOps Engineer,Mid level,10,9,evaluated,0.2,0.2,0.13120508,0.0,0.0,0.0,0.8,0.8,0.85104882,0.8,0.8,0.86879492,0.8,0.8,0.85393165,0.625,0.625,0.625
+dev,1344,Frontend Developer,Mid level,10,5,evaluated,0.2,0.2,0.27657324,0.2,0.2,0.21398626,0.2,0.2,0.33916021,0.2,0.2,0.21398626,0.6,0.6,0.69921482,0.375,0.375,0.375
+dev,1771,Data Engineer,Mid level,10,8,evaluated,0.2,0.2,0.33916021,0.2,0.2,0.14606835,0.2,0.2,0.14606835,0.2,0.2,0.1695801,0.2,0.2,0.21398626,0.16666667,0.16666667,0.16666667
+dev,1958,Machine Learning Engineer,Mid level,10,10,evaluated,0.2,0.2,0.21398626,0.2,0.2,0.1695801,0.53333333,0.53333333,0.57424219,0.6,0.6,0.44685353,0.8,0.8,0.8304199,0.45714286,0.45714286,0.46808189
+dev,1993,IT Security Analyst,Junior level,10,6,evaluated,0.6,0.6,0.7109707,0.4,0.4,0.31564845,0.66666667,0.66666667,0.69533122,0.6,0.6,0.72272657,0.8,0.8,0.85393165,0.8,0.8,0.82345509
+dev,2084,Data Analyst,Mid level,10,8,evaluated,0.2,0.2,0.13863671,0.0,0.0,0.0,0.13333333,0.13333333,0.09242448,0.2,0.2,0.21398626,1.0,1.0,1.0,0.5,0.5,0.5
+dev,2104,Frontend Developer,Senior level,10,11,evaluated,0.2,0.2,0.1695801,0.0,0.0,0.0,0.2,0.2,0.19178318,0.2,0.2,0.14606835,1.0,1.0,1.0,0.44444444,0.44444444,0.44444444
+dev,2113,Mobile App Developer,Mid level,10,10,evaluated,0.2,0.2,0.13120508,0.0,0.0,0.0,0.2,0.2,0.16520995,0.2,0.2,0.33916021,0.8,0.8,0.85393165,0.56,0.56,0.59272709
+dev,2137,System Administrator,Senior level,10,3,evaluated,0.6,0.6,0.63994539,0.4,0.4,0.30078518,0.6,0.6,0.6695801,0.5,0.5,0.42565715,0.8,0.8,0.85393165,0.5,0.5,0.5
+dev,2200,Product Manager,Senior level,10,6,evaluated,0.2,0.2,0.33916021,0.2,0.2,0.33916021,0.2,0.2,0.24090886,0.2,0.2,0.33916021,0.6,0.6,0.68435155,0.57142857,0.57142857,0.57142857
+dev,2235,IT Security Analyst,Senior level,10,4,evaluated,0.2,0.2,0.14606835,0.0,0.0,0.0,0.45,0.45,0.46719873,0.2,0.2,0.33916021,1.0,1.0,1.0,0.33333333,0.33333333,0.33333333
+dev,2343,Mobile App Developer,Senior level,10,7,evaluated,0.4,0.4,0.27727343,0.2,0.2,0.13120508,0.4,0.4,0.50437015,0.2,0.2,0.33916021,0.8,0.8,0.86879492,0.4,0.4,0.4
+dev,2588,Full Stack Developer,Senior level,10,7,evaluated,0.4,0.4,0.35262298,0.0,0.0,0.0,0.2,0.2,0.13863671,0.4,0.4,0.27727343,1.0,1.0,1.0,0.55555556,0.55555556,0.55555556
+dev,2604,Java Developer,Junior level,10,1,evaluated,0.2,0.2,0.19178318,0.2,0.2,0.1695801,0.5,0.5,0.5,0.5,0.5,0.44916891,0.8,0.8,0.66083979,0.57142857,0.57142857,0.57142857
+dev,2684,Software Architect,Junior level,10,3,evaluated,0.6,0.6,0.66214847,0.4,0.4,0.38356637,0.46666667,0.46666667,0.55944014,0.8,0.8,0.66083979,0.4,0.4,0.50874031,0.6,0.6,0.6
+dev,2876,Data Scientist,Junior level,10,8,evaluated,0.8,0.8,0.8304199,0.6,0.6,0.68435155,0.33333333,0.33333333,0.24529428,0.4,0.4,0.35262298,0.8,0.8,0.78601374,0.4,0.4,0.48181772
+dev,3103,Embedded Systems Engineer,Junior level,10,5,evaluated,0.8,0.8,0.86879492,0.6,0.6,0.69921482,0.52,0.52,0.64251718,0.4,0.4,0.38356637,0.6,0.6,0.68435155,0.55555556,0.55555556,0.63286678
+dev,3286,Business Analyst,Junior level,10,6,evaluated,0.6,0.6,0.7109707,0.6,0.6,0.72272657,0.4,0.4,0.3304199,0.4,0.4,0.35262298,0.6,0.6,0.63994539,0.71428571,0.71428571,0.71428571
+dev,3287,Data Analyst,Senior level,10,10,evaluated,0.2,0.2,0.13863671,0.2,0.2,0.13120508,0.2,0.2,0.17654491,0.2,0.2,0.1695801,1.0,1.0,1.0,0.5,0.5,0.5
+dev,3504,Data Engineer,Senior level,10,5,evaluated,0.4,0.4,0.33785153,0.2,0.2,0.14606835,0.2,0.2,0.13863671,0.4,0.4,0.27727343,1.0,1.0,1.0,0.5,0.5,0.5
+dev,3546,Project Manager,Senior level,10,7,evaluated,0.5,0.5,0.42565715,0.6,0.6,0.44685353,0.46666667,0.46666667,0.52400916,0.4,0.4,0.34519134,0.6,0.6,0.69921482,0.8,0.8,0.78280127
+dev,3547,C++ Developer,Mid level,10,6,evaluated,0.4,0.4,0.3304199,0.0,0.0,0.0,0.4,0.4,0.40777831,0.4,0.4,0.47036528,0.8,0.8,0.86879492,0.42857143,0.42857143,0.42857143
+dev,3591,Data Scientist,Mid level,10,7,evaluated,0.8,0.8,0.84217577,0.8,0.8,0.78601374,0.56,0.56,0.59272709,0.8,0.8,0.8304199,0.6,0.6,0.62818951,0.625,0.625,0.72071654
+dev,3803,Cyber Security Specialist,Mid level,10,4,evaluated,0.2,0.2,0.13120508,0.0,0.0,0.0,0.2,0.2,0.13120508,0.2,0.2,0.13120508,0.8,0.8,0.86879492,0.32,0.32,0.29592178
+dev,4139,IT Security Analyst,Mid level,10,7,evaluated,0.4,0.4,0.47036528,0.2,0.2,0.21398626,0.2,0.2,0.24090886,0.2,0.2,0.14606835,1.0,1.0,1.0,0.66666667,0.66666667,0.66666667
+dev,4346,Product Manager,Junior level,10,6,evaluated,0.6,0.6,0.7109707,0.6,0.6,0.44685353,0.65,0.65,0.54912641,0.6,0.6,0.49125969,0.8,0.8,0.86879492,0.8,0.8,0.85393165
+dev,4441,QA Engineer,Senior level,10,7,evaluated,0.33333333,0.33333333,0.26200458,0.0,0.0,0.0,0.33333333,0.33333333,0.36404329,0.4,0.4,0.30078518,1.0,1.0,1.0,0.42857143,0.42857143,0.42857143
+dev,4450,Python Developer,Junior level,10,6,evaluated,0.8,0.8,0.78601374,0.8,0.8,0.8304199,0.6,0.6,0.72272657,0.8,0.8,0.66083979,0.8,0.8,0.8304199,0.9,0.9,0.93439746
+dev,4470,Embedded Systems Engineer,Mid level,10,9,evaluated,0.4,0.4,0.35262298,0.2,0.2,0.21398626,0.48,0.48,0.48687949,0.4,0.4,0.27727343,0.8,0.8,0.78601374,0.28571429,0.28571429,0.28571429
+dev,4582,Business Analyst,Senior level,10,5,evaluated,0.6,0.6,0.44685353,0.2,0.2,0.13120508,0.53333333,0.53333333,0.44055986,0.3,0.3,0.2795888,1.0,1.0,1.0,0.16666667,0.16666667,0.16666667
+dev,4598,Cyber Security Specialist,Senior level,10,3,evaluated,0.73333333,0.73333333,0.74227871,0.2,0.2,0.21398626,0.5,0.5,0.41302487,0.46666667,0.46666667,0.39883522,0.8,0.8,0.86879492,0.625,0.625,0.72071654
+dev,4611,C++ Developer,Junior level,10,6,evaluated,0.8,0.8,0.86879492,0.8,0.8,0.86879492,0.6,0.6,0.57447559,0.6,0.6,0.51477144,0.8,0.8,0.86879492,0.8,0.8,0.86879492
+dev,4652,System Administrator,Mid level,10,9,evaluated,0.5,0.5,0.43741303,0.4,0.4,0.34519134,0.68,0.68,0.73566408,0.6,0.6,0.63994539,0.6,0.6,0.72272657,0.68,0.68,0.70407822
+dev,4728,System Administrator,Junior level,10,8,evaluated,0.8,0.8,0.72342676,0.8,0.8,0.66083979,0.66666667,0.66666667,0.75470572,0.4,0.4,0.31564845,0.6,0.6,0.52963472,0.8,0.8,0.85104882
+dev,4752,Data Analyst,Junior level,10,5,evaluated,0.8,0.8,0.78601374,0.8,0.8,0.66083979,0.64,0.64,0.55587573,0.8,0.8,0.8304199,0.4,0.4,0.48522856,0.8,0.8,0.78280127
+dev,4814,Cloud Engineer,Senior level,10,8,evaluated,0.6,0.6,0.65480866,0.6,0.6,0.44685353,0.45714286,0.45714286,0.46808189,0.4,0.4,0.55314647,0.8,0.8,0.78601374,0.42857143,0.42857143,0.42857143
+dev,4923,DevOps Engineer,Senior level,10,9,evaluated,0.26666667,0.26666667,0.18484895,0.2,0.2,0.13120508,0.3,0.3,0.24214744,0.2,0.2,0.14606835,0.8,0.8,0.78601374,0.16666667,0.16666667,0.16666667
+dev,5061,Frontend Developer,Junior level,10,8,evaluated,0.8,0.8,0.72342676,0.8,0.8,0.66083979,0.65,0.65,0.56243599,0.6,0.6,0.61643363,0.6,0.6,0.63994539,0.45,0.45,0.45544285
+dev,5114,Python Developer,Mid level,10,6,evaluated,0.2,0.2,0.14606835,0.0,0.0,0.0,0.36,0.36,0.26811212,0.4,0.4,0.27727343,0.8,0.8,0.8304199,0.5,0.5,0.5
+dev,5173,UI/UX Designer,Senior level,10,3,evaluated,0.6,0.6,0.61643363,0.6,0.6,0.44685353,0.57142857,0.57142857,0.57142857,0.6,0.6,0.52963472,0.8,0.8,0.86879492,0.375,0.375,0.375
+dev,5349,UI/UX Designer,Junior level,10,3,evaluated,0.8,0.8,0.86879492,1.0,1.0,1.0,0.32,0.32,0.22181874,0.4,0.4,0.34519134,0.6,0.6,0.68435155,0.68,0.68,0.63405606
+dev,5554,Cyber Security Specialist,Junior level,10,2,evaluated,0.6,0.6,0.57735842,0.6,0.6,0.51477144,0.57142857,0.57142857,0.60064918,0.5,0.5,0.38125099,0.8,0.8,0.8304199,0.7,0.7,0.77657324
+dev,5562,Full Stack Developer,Junior level,10,9,evaluated,0.8,0.8,0.78601374,0.8,0.8,0.66083979,0.2,0.2,0.21398626,0.4,0.4,0.38356637,0.8,0.8,0.78601374,0.8,0.8,0.8
+dev,5673,Machine Learning Engineer,Junior level,10,12,evaluated,0.4,0.4,0.47036528,0.4,0.4,0.48522856,0.2,0.2,0.21398626,0.4,0.4,0.38356637,1.0,1.0,1.0,0.6,0.6,0.59222169
+dev,5803,Cloud Engineer,Mid level,10,8,evaluated,0.6,0.6,0.65480866,0.4,0.4,0.50874031,0.52,0.52,0.60349612,0.6,0.6,0.61643363,0.6,0.6,0.51477144,0.66666667,0.66666667,0.66666667
+dev,5889,DevOps Engineer,Junior level,10,7,evaluated,0.4,0.4,0.3304199,0.4,0.4,0.31564845,0.35,0.35,0.27494871,0.4,0.4,0.55314647,0.8,0.8,0.66083979,0.6,0.6,0.44685353
+dev,5905,Project Manager,Mid level,10,6,evaluated,0.3,0.3,0.2795888,0.2,0.2,0.1695801,0.32,0.32,0.35529628,0.2,0.2,0.1695801,1.0,1.0,1.0,0.73333333,0.73333333,0.73906624
+dev,6514,C++ Developer,Senior level,10,8,evaluated,0.2,0.2,0.15782423,0.0,0.0,0.0,0.56,0.56,0.64185276,0.4,0.4,0.30078518,0.8,0.8,0.86879492,0.16666667,0.16666667,0.16666667
+dev,6930,Data Engineer,Junior level,10,9,evaluated,0.6,0.6,0.69921482,0.6,0.6,0.65480866,0.7,0.7,0.65782423,0.6,0.6,0.67701174,0.6,0.6,0.72272657,0.8,0.8,0.86136329
+dev,7054,Project Manager,Junior level,10,5,evaluated,0.6,0.6,0.69178318,0.6,0.6,0.61643363,0.6,0.6,0.62045443,0.7,0.7,0.59523726,0.8,0.8,0.86879492,0.8,0.8,0.83479005
+dev,7267,Software Architect,Senior level,10,7,evaluated,0.6,0.6,0.65480866,0.4,0.4,0.34519134,0.6,0.6,0.69921482,0.6,0.6,0.51477144,0.8,0.8,0.8304199,0.8,0.8,0.8
+dev,7745,Software Architect,Mid level,10,7,evaluated,0.2,0.2,0.33916021,0.4,0.4,0.30078518,0.2,0.2,0.24090886,0.2,0.2,0.14606835,1.0,1.0,1.0,0.66666667,0.66666667,0.66666667
+dev,7912,Business Analyst,Mid level,10,7,evaluated,0.4,0.4,0.50874031,0.6,0.6,0.52963472,0.33333333,0.33333333,0.33333333,0.6,0.6,0.44685353,0.6,0.6,0.69921482,0.55555556,0.55555556,0.55555556
+dev,8007,QA Engineer,Junior level,10,6,evaluated,0.4,0.4,0.44615334,0.6,0.6,0.68435155,0.45714286,0.45714286,0.46808189,0.48,0.48,0.56122234,1.0,1.0,1.0,0.8,0.8,0.86879492
+dev,8508,Product Manager,Mid level,10,5,evaluated,0.4,0.4,0.27727343,0.2,0.2,0.13120508,0.2,0.2,0.19178318,0.2,0.2,0.14606835,0.8,0.8,0.86879492,0.57142857,0.57142857,0.68081891
+dev,8527,Cloud Engineer,Junior level,10,4,evaluated,0.6,0.6,0.61643363,0.6,0.6,0.61643363,0.68,0.68,0.73566408,0.8,0.8,0.8304199,0.2,0.2,0.1695801,0.4,0.4,0.37181049
+dev,8749,Full Stack Developer,Mid level,10,12,evaluated,0.7,0.7,0.74261428,0.4,0.4,0.48522856,0.6,0.6,0.63706256,0.8,0.8,0.86879492,0.8,0.8,0.86879492,0.4,0.4,0.4
+dev,8811,Machine Learning Engineer,Senior level,10,8,evaluated,0.4,0.4,0.31564845,0.2,0.2,0.1695801,0.5,0.5,0.5,0.6,0.6,0.68435155,0.8,0.8,0.86879492,0.71428571,0.71428571,0.71428571
+dev,8956,Java Developer,Mid level,10,5,evaluated,0.2,0.2,0.13120508,0.2,0.2,0.13120508,0.33333333,0.33333333,0.24529428,0.4,0.4,0.27727343,0.8,0.8,0.86879492,0.6,0.6,0.6
+dev,9379,UI/UX Designer,Mid level,10,8,evaluated,0.8,0.8,0.66083979,0.6,0.6,0.52963472,0.4,0.4,0.51570511,0.6,0.6,0.49125969,0.8,0.8,0.8304199,0.64,0.64,0.64818177
+dev,9821,Python Developer,Senior level,10,10,evaluated,0.2,0.2,0.19178318,0.2,0.2,0.14606835,0.4,0.4,0.44615334,0.4,0.4,0.38356637,0.8,0.8,0.85393165,0.28571429,0.28571429,0.28571429
+dev,9835,Embedded Systems Engineer,Senior level,10,8,evaluated,0.53333333,0.53333333,0.47599084,0.4,0.4,0.31564845,0.3,0.3,0.24214744,0.6,0.6,0.61643363,0.8,0.8,0.85393165,0.16666667,0.16666667,0.10933756
+dev,9938,QA Engineer,Mid level,10,9,evaluated,0.4,0.4,0.36005461,0.2,0.2,0.13120508,0.6,0.6,0.51188862,0.6,0.6,0.69921482,0.4,0.4,0.50874031,0.16,0.16,0.13216796
+test,1452,UI/UX Designer,Junior level,10,5,evaluated,0.6,0.6,0.65480866,0.4,0.4,0.36005461,0.53333333,0.53333333,0.44055986,0.6,0.6,0.51188862,0.6,0.6,0.65480866,0.44444444,0.44444444,0.36713322
+test,1634,Software Architect,Senior level,10,6,evaluated,0.4,0.4,0.2890293,0.0,0.0,0.0,0.2,0.2,0.33916021,0.4,0.4,0.30078518,1.0,1.0,1.0,0.5,0.5,0.5
+test,1685,QA Engineer,Senior level,10,5,evaluated,0.6,0.6,0.51477144,0.2,0.2,0.1695801,0.36,0.36,0.26811212,0.4,0.4,0.34519134,1.0,1.0,1.0,0.42857143,0.42857143,0.42857143
+test,1750,Cloud Engineer,Senior level,10,11,evaluated,0.6,0.6,0.50301557,0.2,0.2,0.13120508,0.4,0.4,0.42264158,0.2,0.2,0.33916021,0.8,0.8,0.8304199,0.55555556,0.55555556,0.55555556
+test,2163,Frontend Developer,Mid level,10,6,evaluated,0.6,0.6,0.49125969,0.4,0.4,0.30078518,0.56,0.56,0.49447574,0.4,0.4,0.31564845,0.8,0.8,0.78601374,0.4,0.4,0.34840381
+test,2188,Product Manager,Mid level,10,4,evaluated,0.33333333,0.33333333,0.25705015,0.2,0.2,0.13120508,0.2,0.2,0.14895118,0.2,0.2,0.13120508,0.8,0.8,0.85393165,0.8,0.8,0.75909114
+test,2232,QA Engineer,Junior level,10,10,evaluated,0.6,0.6,0.67701174,0.6,0.6,0.51477144,0.4,0.4,0.43439746,0.4,0.4,0.55314647,0.8,0.8,0.66083979,0.7,0.7,0.77657324
+test,2512,Python Developer,Mid level,10,5,evaluated,0.6,0.6,0.64737702,0.4,0.4,0.36005461,0.7,0.7,0.71719873,0.4,0.4,0.36005461,0.4,0.4,0.38356637,0.28571429,0.28571429,0.28571429
+test,2679,Business Analyst,Mid level,10,7,evaluated,0.8,0.8,0.78601374,0.4,0.4,0.34519134,0.0,0.0,0.0,0.2,0.2,0.21398626,1.0,1.0,1.0,0.52,0.52,0.56054076
+test,2697,Project Manager,Senior level,10,3,evaluated,0.4,0.4,0.30078518,0.2,0.2,0.13120508,0.4,0.4,0.55314647,0.8,0.8,0.66083979,0.8,0.8,0.86879492,0.66666667,0.66666667,0.66666667
+test,2982,Frontend Developer,Junior level,10,8,evaluated,0.4,0.4,0.30078518,0.4,0.4,0.34519134,0.1,0.1,0.06560254,0.1,0.1,0.06560254,0.6,0.6,0.72272657,0.4,0.4,0.4
+test,3167,Full Stack Developer,Mid level,10,10,evaluated,0.2,0.2,0.33916021,0.2,0.2,0.13120508,0.2,0.2,0.14895118,0.4,0.4,0.34519134,1.0,1.0,1.0,0.625,0.625,0.625
+test,3340,Data Analyst,Senior level,10,7,evaluated,0.4,0.4,0.30821682,0.2,0.2,0.1695801,0.2,0.2,0.13863671,0.4,0.4,0.38356637,0.8,0.8,0.85393165,0.57142857,0.57142857,0.57142857
+test,3426,QA Engineer,Mid level,10,4,evaluated,0.8,0.8,0.85393165,0.4,0.4,0.30078518,0.5,0.5,0.5,0.4,0.4,0.27727343,1.0,1.0,1.0,0.57142857,0.57142857,0.47202842
+test,3532,Software Architect,Junior level,10,7,evaluated,0.6,0.6,0.67701174,0.6,0.6,0.61643363,0.8,0.8,0.8,0.8,0.8,0.86879492,0.8,0.8,0.86879492,0.7,0.7,0.71719873
+test,3579,Mobile App Developer,Junior level,10,6,evaluated,0.8,0.8,0.85104882,0.8,0.8,0.78601374,0.65,0.65,0.61171338,0.6,0.6,0.63994539,0.6,0.6,0.44685353,0.6,0.6,0.51818228
+test,3584,Project Manager,Junior level,10,5,evaluated,0.5,0.5,0.42565715,0.4,0.4,0.34519134,0.5,0.5,0.38125099,0.6,0.6,0.49125969,0.6,0.6,0.69921482,0.8,0.8,0.66083979
+test,4114,UI/UX Designer,Senior level,10,7,evaluated,0.4,0.4,0.47779692,0.2,0.2,0.1695801,0.45,0.45,0.40461176,0.6,0.6,0.52963472,0.6,0.6,0.72272657,0.44444444,0.44444444,0.44444444
+test,4116,IT Security Analyst,Mid level,10,3,evaluated,0.6,0.6,0.62818951,0.2,0.2,0.21398626,0.2,0.2,0.33916021,0.2,0.2,0.21398626,0.8,0.8,0.8304199,0.6,0.6,0.6
+test,4150,Cloud Engineer,Mid level,10,5,evaluated,1.0,1.0,1.0,0.4,0.4,0.48522856,0.13333333,0.13333333,0.08747005,0.2,0.2,0.33916021,0.8,0.8,0.86879492,0.83333333,0.83333333,0.83333333
+test,4258,DevOps Engineer,Junior level,10,8,evaluated,0.5,0.5,0.61874901,0.4,0.4,0.55314647,0.68,0.68,0.73566408,0.8,0.8,0.8304199,0.4,0.4,0.50874031,0.84,0.84,0.86783204
+test,4492,Product Manager,Senior level,10,9,evaluated,0.4,0.4,0.47036528,0.2,0.2,0.1695801,0.4,0.4,0.30774998,0.2,0.2,0.14606835,0.6,0.6,0.52963472,0.5,0.5,0.5
+test,4657,Business Analyst,Junior level,10,7,evaluated,0.4,0.4,0.55314647,0.6,0.6,0.68435155,0.45,0.45,0.46719873,0.2,0.2,0.1695801,0.6,0.6,0.72272657,0.65714286,0.65714286,0.74465513
+test,5033,Mobile App Developer,Mid level,10,6,evaluated,0.4,0.4,0.33785153,0.4,0.4,0.27727343,0.7,0.7,0.77657324,0.6,0.6,0.72272657,0.2,0.2,0.1695801,0.44444444,0.44444444,0.44444444
+test,5291,Python Developer,Senior level,10,9,evaluated,1.0,1.0,1.0,0.4,0.4,0.55314647,0.6,0.6,0.6695801,0.4,0.4,0.55314647,0.8,0.8,0.86879492,0.57142857,0.57142857,0.57142857
+test,5333,Cloud Engineer,Junior level,10,7,evaluated,0.6,0.6,0.61643363,0.4,0.4,0.47036528,0.6,0.6,0.72272657,0.6,0.6,0.72272657,0.4,0.4,0.31564845,0.32,0.32,0.36594394
+test,5422,Cyber Security Specialist,Senior level,10,8,evaluated,0.4,0.4,0.31564845,0.2,0.2,0.1695801,0.33333333,0.33333333,0.30466878,0.4,0.4,0.34519134,0.8,0.8,0.85393165,0.42857143,0.42857143,0.39935082
+test,5808,Data Scientist,Mid level,10,14,evaluated,0.4,0.4,0.47036528,0.4,0.4,0.48522856,0.2,0.2,0.24090886,0.2,0.2,0.33916021,0.6,0.6,0.69921482,0.6,0.6,0.62045443
+test,5861,Machine Learning Engineer,Mid level,10,9,evaluated,0.4,0.4,0.27727343,0.4,0.4,0.27727343,0.2,0.2,0.13120508,0.4,0.4,0.48522856,0.6,0.6,0.72272657,0.32,0.32,0.29592178
+test,6000,System Administrator,Junior level,10,7,evaluated,0.8,0.8,0.78601374,0.8,0.8,0.66083979,0.7,0.7,0.65782423,0.8,0.8,0.8304199,0.6,0.6,0.61643363,0.6,0.6,0.70209765
+test,6038,DevOps Engineer,Senior level,10,12,evaluated,0.8,0.8,0.66083979,0.6,0.6,0.52963472,0.6,0.6,0.7109707,0.6,0.6,0.72272657,0.6,0.6,0.52963472,0.5,0.5,0.5
+test,6147,Product Manager,Junior level,10,8,evaluated,0.6,0.6,0.69921482,0.6,0.6,0.69921482,0.66666667,0.66666667,0.72074676,0.6,0.6,0.52963472,0.6,0.6,0.49125969,0.66666667,0.66666667,0.66666667
+test,6155,Data Analyst,Mid level,10,8,evaluated,0.2,0.2,0.21398626,0.4,0.4,0.36005461,0.7,0.7,0.78832911,0.8,0.8,0.85393165,0.4,0.4,0.31564845,0.6,0.6,0.56560254
+test,6183,Mobile App Developer,Senior level,10,6,evaluated,0.4,0.4,0.55314647,0.4,0.4,0.55314647,0.7,0.7,0.77657324,0.6,0.6,0.72272657,0.6,0.6,0.72272657,0.42857143,0.42857143,0.42857143
+test,6310,DevOps Engineer,Mid level,10,8,evaluated,0.8,0.8,0.86136329,0.8,0.8,0.8304199,0.8,0.8,0.80821682,0.4,0.4,0.50874031,0.6,0.6,0.44685353,0.5,0.5,0.5
+test,6313,Data Analyst,Junior level,10,8,evaluated,0.8,0.8,0.84217577,0.8,0.8,0.66083979,0.6,0.6,0.72272657,0.8,0.8,0.85393165,0.4,0.4,0.55314647,0.7,0.7,0.76110154
+test,6413,Frontend Developer,Senior level,10,10,evaluated,0.2,0.2,0.21398626,0.2,0.2,0.1695801,0.6,0.6,0.62045443,0.4,0.4,0.31564845,0.6,0.6,0.72272657,0.57142857,0.57142857,0.57142857
+test,6442,Software Architect,Mid level,10,6,evaluated,0.4,0.4,0.34519134,0.4,0.4,0.38356637,0.32,0.32,0.29592178,0.4,0.4,0.55314647,0.4,0.4,0.50874031,1.0,1.0,1.0
+test,6559,IT Security Analyst,Junior level,10,6,evaluated,0.8,0.8,0.86136329,0.8,0.8,0.86879492,0.5,0.5,0.5,0.4,0.4,0.42552441,0.8,0.8,0.8304199,0.8,0.8,0.85393165
+test,6574,C++ Developer,Mid level,10,12,evaluated,0.2,0.2,0.13120508,0.0,0.0,0.0,0.2,0.2,0.27657324,0.6,0.6,0.49125969,1.0,1.0,1.0,0.375,0.375,0.375
+test,6804,Full Stack Developer,Senior level,10,5,evaluated,0.2,0.2,0.33916021,0.2,0.2,0.1695801,0.4,0.4,0.37954557,0.2,0.2,0.13863671,0.8,0.8,0.85393165,0.5,0.5,0.5
+test,6820,Cyber Security Specialist,Mid level,10,6,evaluated,0.1,0.1,0.06560254,0.2,0.2,0.14606835,0.48,0.48,0.40557184,0.4,0.4,0.48522856,0.6,0.6,0.72272657,0.4,0.4,0.48181772
+test,6881,C++ Developer,Senior level,10,4,evaluated,0.2,0.2,0.14895118,0.2,0.2,0.13120508,0.53333333,0.53333333,0.44055986,0.4,0.4,0.34519134,0.8,0.8,0.66083979,0.2,0.2,0.2
+test,7065,Cyber Security Specialist,Junior level,10,5,evaluated,0.6,0.6,0.68435155,0.6,0.6,0.68435155,0.57142857,0.57142857,0.67197794,0.4,0.4,0.55314647,0.6,0.6,0.69921482,0.8,0.8,0.86879492
+test,7118,Embedded Systems Engineer,Senior level,10,11,evaluated,0.6,0.6,0.65480866,0.4,0.4,0.31564845,0.2,0.2,0.16520995,0.2,0.2,0.14606835,0.8,0.8,0.86879492,0.57142857,0.57142857,0.57142857
+test,7528,System Administrator,Mid level,10,8,evaluated,0.5,0.5,0.55083109,0.6,0.6,0.61643363,0.4,0.4,0.34840381,0.4,0.4,0.48522856,0.4,0.4,0.50874031,0.16666667,0.16666667,0.16666667
+test,7543,Data Engineer,Junior level,10,8,evaluated,0.4,0.4,0.29790235,0.4,0.4,0.27727343,0.3,0.3,0.21167089,0.2,0.2,0.1695801,0.8,0.8,0.86879492,0.6,0.6,0.70209765
+test,7548,System Administrator,Senior level,10,10,evaluated,0.4,0.4,0.34519134,0.4,0.4,0.31564845,0.13333333,0.13333333,0.08747005,0.2,0.2,0.14606835,1.0,1.0,1.0,0.42857143,0.42857143,0.42857143
+test,7570,Java Developer,Senior level,10,11,evaluated,0.6,0.6,0.68435155,0.4,0.4,0.30078518,0.2,0.2,0.13120508,0.0,0.0,0.0,0.8,0.8,0.86879492,0.5,0.5,0.5
+test,7658,Java Developer,Mid level,10,8,evaluated,0.6,0.6,0.65480866,0.6,0.6,0.52963472,0.6,0.6,0.62045443,0.6,0.6,0.49125969,0.4,0.4,0.38356637,0.5,0.5,0.5
+test,7873,C++ Developer,Junior level,10,7,evaluated,0.6,0.6,0.50301557,0.6,0.6,0.51477144,0.6,0.6,0.6,0.4,0.4,0.34519134,0.4,0.4,0.30078518,0.44444444,0.44444444,0.44444444
+test,7916,Data Engineer,Senior level,10,8,evaluated,0.6,0.6,0.65480866,0.6,0.6,0.44685353,0.4,0.4,0.3304199,0.5,0.5,0.38125099,0.6,0.6,0.72272657,0.6,0.6,0.6
+test,8149,UI/UX Designer,Mid level,10,3,evaluated,0.4,0.4,0.35262298,0.2,0.2,0.13120508,0.44,0.44,0.40727291,0.4,0.4,0.27727343,0.6,0.6,0.51477144,0.2,0.2,0.2
+test,8179,Project Manager,Mid level,10,7,evaluated,0.6,0.6,0.44685353,0.2,0.2,0.13120508,0.3,0.3,0.3065114,0.4,0.4,0.36005461,1.0,1.0,1.0,0.55555556,0.55555556,0.55555556
+test,8260,Java Developer,Junior level,10,6,evaluated,0.8,0.8,0.86879492,0.8,0.8,0.8304199,0.7,0.7,0.75785256,0.6,0.6,0.69921482,0.2,0.2,0.14606835,0.625,0.625,0.625
+test,8579,IT Security Analyst,Senior level,10,5,evaluated,0.2,0.2,0.14606835,0.0,0.0,0.0,0.52,0.52,0.60349612,0.4,0.4,0.30078518,0.8,0.8,0.86879492,0.33333333,0.33333333,0.33333333
+test,8668,Data Scientist,Junior level,10,13,evaluated,0.6,0.6,0.72272657,0.8,0.8,0.85393165,0.6,0.6,0.64691019,0.6,0.6,0.68435155,0.8,0.8,0.86879492,0.7,0.7,0.77657324
+test,8962,Embedded Systems Engineer,Junior level,10,11,evaluated,0.4,0.4,0.38356637,0.6,0.6,0.44685353,0.4,0.4,0.44615334,0.6,0.6,0.63994539,0.6,0.6,0.72272657,0.33333333,0.33333333,0.23106119
+test,8973,Machine Learning Engineer,Junior level,10,12,evaluated,0.4,0.4,0.48522856,0.6,0.6,0.44685353,0.2,0.2,0.19178318,0.4,0.4,0.38356637,0.8,0.8,0.85393165,0.68,0.68,0.73566408
+test,9201,Data Scientist,Senior level,10,10,evaluated,0.4,0.4,0.47036528,0.2,0.2,0.21398626,0.6,0.6,0.6695801,0.4,0.4,0.34519134,0.8,0.8,0.86879492,0.5,0.5,0.5
+test,9238,Machine Learning Engineer,Senior level,10,7,evaluated,1.0,1.0,1.0,0.8,0.8,0.85393165,0.36,0.36,0.44412427,0.4,0.4,0.50874031,0.6,0.6,0.52963472,0.4,0.4,0.48181772
+test,9279,Business Analyst,Senior level,10,6,evaluated,0.4,0.4,0.2890293,0.2,0.2,0.14606835,0.1,0.1,0.06560254,0.4,0.4,0.31564845,1.0,1.0,1.0,0.5,0.5,0.5
+test,9348,Data Engineer,Mid level,10,8,evaluated,0.6,0.6,0.49125969,0.2,0.2,0.14606835,0.35,0.35,0.38828662,0.6,0.6,0.49125969,0.8,0.8,0.85393165,0.6,0.6,0.6
+test,9518,Python Developer,Junior level,10,7,evaluated,0.6,0.6,0.46905661,0.8,0.8,0.85393165,0.8,0.8,0.86879492,0.6,0.6,0.49125969,0.6,0.6,0.61643363,0.8,0.8,0.78280127
+test,9645,Embedded Systems Engineer,Mid level,10,5,evaluated,0.6,0.6,0.52963472,0.4,0.4,0.27727343,0.64,0.64,0.73188788,0.8,0.8,0.78601374,0.8,0.8,0.86879492,0.66666667,0.66666667,0.76893881
+test,9834,Full Stack Developer,Junior level,10,9,evaluated,0.7,0.7,0.78832911,0.6,0.6,0.72272657,0.86666667,0.86666667,0.90757552,0.6,0.6,0.69921482,0.2,0.2,0.21398626,0.54285714,0.54285714,0.62237726

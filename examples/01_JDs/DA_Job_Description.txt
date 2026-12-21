@@ -1,0 +1,33 @@
+FIELDSTONE RETAIL
+INS 017
+Data Analyst
+Pune    /    Hybrid    /    Full time    /    Retail performance
+INR 7-11 LPA
+ABOUT US
+Fieldstone Retail operates 140 neighbourhood stores. Separate teams maintain our Java
+checkout service, React storefront and AWS infrastructure. Staff can enrol in optional
+Salesforce workshops.
+ABOUT THE ROLE
+Help store managers understand why reported revenue changes each week. Your first project
+will reconcile the figures on the returns dashboard with the finance ledger.
+REQUIRED SKILLS
+SQL  |  Excel  |  Power BI  |  Power Query
+Pivot tables  |  Data visualization  |  Statistics  |  Fluent English
+RESPONSIBILITIES
+01
+Combine order totals, refund records and weekly targets. Trace duplicate transactions and
+record how each figure is calculated.
+02
+Build a dashboard that lets regional managers compare stores and trace a change in net
+revenue to its cause.
+03
+Explain weekly trends to branch leads. Show when a change is large enough to investigate
+and when it may reflect normal variation.
+QUALIFICATIONS
+One to three years of relevant work or comparable project experience. We accept examples
+from employment, internships and independent projects.
+HOW TO APPLY
+Bring one example of two reports that disagreed. Explain which records you checked, how you
+reconciled them and what you changed afterwards.
+FICTIONAL JOB DESCRIPTION   /   FOR MODEL TESTING
+FIELDSTONE RETAIL    /    INS 017

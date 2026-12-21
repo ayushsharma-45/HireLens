@@ -1,0 +1,17 @@
+﻿Role,Candidate,Expected count,Expected skills,Expected gaps,Test purpose
+Machine Learning Engineer,Aditi Rao,2,"SQL, Fluent English","Python, Machine learning, Pandas, scikit-learn, Docker, Git",Analyst benchmark. Connects return records to management reporting.
+Machine Learning Engineer,Arjun Dev,4,"Python, SQL, Docker, Git","Machine learning, Pandas, scikit-learn, Fluent English",Backend overlap. Intermediate English does not establish fluency.
+Machine Learning Engineer,Isha Nair,8,"Python, SQL, Machine learning, Pandas, scikit-learn, Docker, Git, Fluent English",None,"ML benchmark. Built, evaluated and deployed retail forecasting models."
+Machine Learning Engineer,Kabir Jain,8,"Python, SQL, Machine learning, Pandas, scikit-learn, Docker, Git, Fluent English",None,"List-only control. All eight ML terms appear, with no applied ML examples."
+Machine Learning Engineer,Meera Shah,4,"Python, SQL, Pandas, Fluent English","Machine learning, scikit-learn, Docker, Git",Strong analyst profile. Power Query is absent. PowerBI tests an alias.
+Machine Learning Engineer,Nikhil Sen,7,"Python, SQL, Machine learning, Pandas, scikit-learn, Git, Fluent English",Docker,Alias and negation check. ML and sklearn count. Docker is explicitly disclaimed.
+Machine Learning Engineer,Riya Bose,0,None,"Python, SQL, Machine learning, Pandas, scikit-learn, Docker, Git, Fluent English",Negative control. No selected skills. Conversational English is below the stated level.
+Machine Learning Engineer,Vivaan Patel,2,"Python, SQL","Machine learning, Pandas, scikit-learn, Docker, Git, Fluent English",Partial analyst profile. Four explicit reporting skills and no fluency claim.
+Data Analyst,Aditi Rao,8,"SQL, Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics, Fluent English",None,Analyst benchmark. Connects return records to management reporting.
+Data Analyst,Arjun Dev,1,SQL,"Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics, Fluent English",Backend overlap. Intermediate English does not establish fluency.
+Data Analyst,Isha Nair,2,"SQL, Fluent English","Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics","ML benchmark. Built, evaluated and deployed retail forecasting models."
+Data Analyst,Kabir Jain,2,"SQL, Fluent English","Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics","List-only control. All eight ML terms appear, with no applied ML examples."
+Data Analyst,Meera Shah,7,"SQL, Excel, Power BI, Pivot tables, Data visualization, Statistics, Fluent English",Power Query,Strong analyst profile. Power Query is absent. PowerBI tests an alias.
+Data Analyst,Nikhil Sen,2,"SQL, Fluent English","Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics",Alias and negation check. ML and sklearn count. Docker is explicitly disclaimed.
+Data Analyst,Riya Bose,0,None,"SQL, Excel, Power BI, Power Query, Pivot tables, Data visualization, Statistics, Fluent English",Negative control. No selected skills. Conversational English is below the stated level.
+Data Analyst,Vivaan Patel,4,"SQL, Excel, Power Query, Pivot tables","Power BI, Data visualization, Statistics, Fluent English",Partial analyst profile. Four explicit reporting skills and no fluency claim.
