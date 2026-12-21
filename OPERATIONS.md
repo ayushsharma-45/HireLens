@@ -1,6 +1,6 @@
-# Scoring details and legacy Streamlit operations
+# Scoring details and Streamlit operations
 
-For the primary FastAPI application, use [DEPLOYMENT.md](DEPLOYMENT.md). The Streamlit authentication settings below apply only when running the legacy interface.
+Use `python -m streamlit run streamlit_app.py` from the repository root. The authentication settings below apply to Streamlit. For the separate FastAPI service, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 [Current scoring and validation](evaluation/VALIDATION.md) cover new screenings. The formula below describes the older app and is retained for comparison.
 
@@ -32,7 +32,7 @@ Filenames and evidence are visible to reviewers, including on older saved runs. 
 
 Local mode stores a random access key in browser storage and an encryption key next to the SQLite database in the user's `.resume-matcher` directory. Anyone using that browser profile can reopen its runs. Clearing browser storage loses access. Do not expose this mode on a shared public deployment with real resumes.
 
-## Team setup for legacy Streamlit
+## Team setup for Streamlit
 
 Use a managed environment with authenticated access, HTTPS and a persistent worker. These are server environment variables. Do not commit credentials.
 
@@ -69,6 +69,6 @@ python verify.py
 
 The offline suite exercises the app, auth checks, queues, PDF handling, progress, fallback and candidate review. The second command requires all three models and checks 16 fictional resume/JD pairs plus a reflowed resume. Use `python verify.py --csv observed.csv` to create a new report.
 
-Test the extracted build separately first. Back up local changes, create a feature branch from your working branch and copy the full `app` folder, `models`, `tests`, `examples`, `requirements.txt`, `verify.py` and the launcher. Merge the ignore rules and Streamlit settings with your current ones. Preserve existing secrets locally. The entry point remains `app/app.py`. Copying a single Python file will leave imports and UI assets missing.
+Test the extracted build separately first. Back up local changes, create a feature branch from your working branch and copy the full `app` folder, `models`, `tests`, `examples`, `requirements.txt`, `verify.py` and the launcher. Merge the ignore rules and Streamlit settings with your current ones. Preserve existing secrets locally. Include `streamlit_app.py`, `packages.txt` and `frontend/` with its prebuilt `dist/streamlit.js`. The entry point is `streamlit_app.py` at the repository root.
 
 Inspect `git status` and the diff. Stage only intended project files and keep secrets, private PDFs, databases, exported reviews and virtual environments out of Git. Push the feature branch when ready, test and merge it into the branch used by Streamlit. If it fails before merging, return to the previous branch. After a merge, revert the change through a reviewed revert commit. Keep the last known working version until both local and deployed checks pass.

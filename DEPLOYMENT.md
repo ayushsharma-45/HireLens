@@ -1,6 +1,12 @@
 # Running and extending HireLens
 
-## Architecture
+## Streamlit
+
+Launch `streamlit_app.py` with Python 3.12. Streamlit holds the workspace in the current browser session. Its custom component sends review requests to the same Python functions as the API. The prebuilt `frontend/dist/streamlit.js` includes the six review dialogs. Rebuild both frontends with `npm ci` and `npm run build` in `frontend/` if you edit their React source.
+
+On Community Cloud, `packages.txt` installs Tesseract and language packs. Use environment variables or Streamlit secrets for credentials. Keep private data out of Git. Use the sign-in and database settings in [operations](OPERATIONS.md) before handling real applications. Automation through the ATS endpoints requires the separate API below.
+
+## FastAPI architecture
 
 The local launcher starts one FastAPI process at `127.0.0.1:8000`. React manages session requests, the login form and the review dialogs. The existing screening, upload, progress, evidence, resume and snowfall components render inside a shadow root shared with the optional Streamlit UI. A compatibility launch is `python -m streamlit run app/app.py --server.address localhost`. The React review tools require the primary launcher.
 

@@ -1,15 +1,33 @@
 # HireLens
 
-Screen resumes against a job description, compare candidates and check the examples behind each match. Use the local app for all review tools.
+Screen resumes against a job description, compare candidates and check the examples behind each match. All six review tools are available in Streamlit and in the local web app.
 
 **New in this version**  
 Star important skills, filter the list by work experience and see what to ask each candidate. Your priorities change the order without removing candidates. Check the suggested stars before you start. A resume can leave out skills a person actually has.
 
 ![Ranking screen with fictional resumes](docs/rankings.png)
 
-## Start on Windows
+## Deploy to Streamlit
 
-1. Extract the full ZIP to a new folder. Open **HireLensNext**. Keep your previous project as a backup.
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/) and choose **Create app**.
+2. Select the HireLens repository and the branch containing this update. Set **Main file path** to `streamlit_app.py`.
+3. Choose Python **3.12** under **Advanced settings**, then click **Deploy**.
+4. Open **Try sample** and select **Rank candidates**. Test **Second look** to load the second model.
+
+The app includes the compiled interface. No separate API or Node server is needed for screening. The first run downloads the language models. If the app shows a skills-only warning, full matching is unavailable until the models load.
+
+Use fictional resumes for a public demo. Free hosting has resource limits. Treat local saved runs and feedback as temporary. For private team use, see the [sign-in and storage guide](OPERATIONS.md). The separate ATS integration and Docker setup are described in [deployment](DEPLOYMENT.md).
+
+To use Streamlit on your computer, run these commands in a Python 3.12 virtual environment from the project folder.
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+## Start the FastAPI version on Windows
+
+1. Extract the full ZIP to a new folder. Open the folder containing `start.py`. Keep your previous project as a backup.
 2. Double-click **Start-Windows.cmd** or run `.\Start-Windows.cmd` in PowerShell from that folder. It looks for a 64-bit Python 3.12, 3.13 or 3.11 installation and installs dependencies in `.venv` on the first run.
 3. Leave the terminal open. Visit [the local workspace](http://127.0.0.1:8000) if the browser does not open. Stop it with Ctrl+C.
 
@@ -77,7 +95,7 @@ python -m unittest discover -s tests -q
 python verify.py
 ```
 
-The examples check that the app reads skills correctly. For the separate ranking study, see [validation and test instructions](evaluation/VALIDATION.md). For server settings and team use, see [deployment](DEPLOYMENT.md). The optional [Streamlit version](OPERATIONS.md) does not include the extra review panels.
+The examples check that the app reads skills correctly. For the separate ranking study, see [validation and test instructions](evaluation/VALIDATION.md). For server settings and team use, see [deployment](DEPLOYMENT.md).
 
 ## Try eight fictional resumes
 
