@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "build": "esbuild main.jsx --bundle --format=esm --minify --external:/assets/* --outfile=dist/main.js"
+    "build": "esbuild main.jsx --bundle --format=esm --minify --external:/assets/* --outfile=dist/main.js && esbuild streamlit.jsx --bundle --minify --format=iife --global-name=HireLensReviews --loader:.css=text --outfile=dist/streamlit.js"
   },
   "keywords": [],
   "author": "",
