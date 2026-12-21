@@ -1060,6 +1060,7 @@ export default function ({ parentElement, data: d, setTriggerValue, onReview }) 
     }
   }
 
+  /* STREAMLIT_REVIEWS */
   /* STUDIO */
   if (pipeline.returnTo && page === 'evidence') evidenceFilter = pipeline.proofFilter || 'All';
   draw();

@@ -354,3 +354,36 @@ def comparison(m, s, rows):
         ],
         differences=differences,
     )
+
+
+class StaleReview(ValueError):
+    """The selected candidate or result changed after a dialog opened."""
+
+
+def dispatch(m, s, cmd):
+    """Shared review actions for the Streamlit and FastAPI clients."""
+    import learning
+
+    rows = s["results"].get(s["mode"], {}).get("rows", [])
+    row = m.current(s)
+    if (
+        not isinstance(cmd, dict)
+        or not row
+        or cmd.get("id") != row["id"]
+        or cmd.get("revision") != s["revision"]
+    ):
+        raise StaleReview("Results changed. Reopen this review.")
+    a = cmd.get("action")
+    if a == "audit":
+        return audit(m, s, row)
+    if a == "simulate":
+        return simulate(m, s, row, str(cmd.get("example", "")))
+    if a == "duplicates":
+        return duplicates(s["docs"][s["mode"]], m.text_pages)
+    if a == "rerank":
+        return rerank(m, s, rows)
+    if a == "compare":
+        return comparison(m, s, rows)
+    if a in ("feedback", "label", "train", "erase"):
+        return learning.handle(m.store(), s, row, cmd)
+    raise ValueError("Unknown review action.")

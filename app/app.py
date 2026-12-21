@@ -1,4 +1,5 @@
 from __future__ import annotations
+import sys
 import base64
 import binascii
 import hashlib
@@ -25,6 +26,7 @@ import runs
 from word_resume import read_word
 import pymupdf
 import reading
+import review
 import matching
 import streamlit as st
 
@@ -1810,17 +1812,55 @@ def client_data(s, page):
     return d
 
 
+def streamlit_script():
+    """Load the bundled React dialogs locally. The API host uses its own entry."""
+    bridge = (BASE_DIR / "frontend" / "dist" / "streamlit.js").read_text(
+        encoding="utf-8"
+    )
+    return (
+        bridge
+        + "\n"
+        + SCRIPT.replace(
+            "/* STREAMLIT_REVIEWS */",
+            "onReview = HireLensReviews.attach(parentElement, d, setTriggerValue, "
+            "() => dispatchStudio({action: 'connect'}));",
+        )
+    )
+
+
+def review_reply(state, cmd):
+    reply = {"eid": cmd["eid"]}
+    try:
+        reply["value"] = review.dispatch(
+            sys.modules[__name__], state, cmd.get("request")
+        )
+    except ValueError as exc:
+        reply["error"] = str(exc)[:400]
+    except Exception:
+        reply["error"] = (
+            "Could not finish this review. Check the model or storage settings and try again."
+        )
+    return reply
+
+
 def mount(page):
     user = runs.authenticate(st)
     if user and st.session_state.get("workspace", {}).get("owner") != user:
         st.session_state["workspace"] = dict(empty_state(), owner=user, oidc=True)
     state = st.session_state.setdefault("workspace", empty_state())
     data = client_data(state, page)
+    if state.get("reviewReply"):
+        data["reviewReply"] = state["reviewReply"]
     widget = desk(key="desk_" + page, data=data, on_command_change=lambda: None)
     cmd = widget.command
     if not isinstance(cmd, dict) or cmd.get("eid") == st.session_state.get("_event"):
         return
     st.session_state["_event"] = cmd.get("eid")
+    if cmd.get("action") == "review":
+        # These requests leave the live ranking and its revision unchanged.
+        state["reviewReply"] = review_reply(state, cmd)
+        st.rerun()
+    state.pop("reviewReply", None)
     dest = page
     try:
         dest = process(state, page, cmd)
@@ -1855,7 +1895,7 @@ def mount(page):
 def run():
     global desk, routes
     st.set_page_config(
-        page_title="Resume Matcher",
+        page_title="HireLens",
         page_icon=":material/description:",
         layout="wide",
         initial_sidebar_state="collapsed",
@@ -1875,12 +1915,15 @@ def run():
         unsafe_allow_html=True,
     )
     desk = st.components.v2.component(
-        "matcher_studio", html='<div id="studio"></div>', css=STYLE, js=SCRIPT
+        "matcher_studio",
+        html='<div id="studio"></div><div id="reviewMount"></div>',
+        css=STYLE,
+        js=streamlit_script(),
     )
     routes = {
         k: st.Page(
             lambda k=k: mount(k),
-            title=v + " · Resume Matcher",
+            title=v + " · HireLens",
             url_path=k,
             default=k == "single",
         )

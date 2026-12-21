@@ -1,11 +1,13 @@
-streamlit[auth]>=1.56,<2
+streamlit[auth]==1.68.0
 pymupdf>=1.26.6
 scikit-learn==1.6.1
 xgboost==3.2.0; platform_system != "Linux" or platform_machine != "x86_64"
 xgboost-cpu==3.2.0; platform_system == "Linux" and platform_machine == "x86_64"
 sentence-transformers==3.4.1
 transformers==4.49.0
-torch>=2.6,<3
+# The Community Cloud build uses the CPU wheel on Linux with Python 3.12.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl ; python_version == "3.12" and sys_platform == "linux" and platform_machine == "x86_64"
+torch>=2.6,<3 ; python_version != "3.12" or sys_platform != "linux" or platform_machine != "x86_64"
 joblib>=1.4
 pandas>=2.2
 numpy>=1.26
