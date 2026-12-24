@@ -184,7 +184,7 @@ export default function ({ parentElement, data: d, setTriggerValue, onReview }) 
     `${heading(titles[page])}<section class="empty">${icon(page, 34)}<h2>${needBatch ? 'Rank candidates first' : 'Start with a resume'}</h2><p>${needBatch ? 'Add at least two resumes and run candidate ranking.' : 'Choose the role skills and analyze a resume to open this tool.'}</p>${go(needBatch ? 'batch' : mode, 'Go to screening ' + icon('next', 16), 'primary')}</section>`;
   const alert = () => (bundle.message ? `<div class="warn">${h(bundle.message)}</div>` : '');
   const scoreInfo = () =>
-    `<details class="info"><summary>How matching works</summary><p>${bundle.label === 'Hybrid' ? 'We compare the skills you chose with the resume and look for related work. A work example counts more than a list. Starred skills get extra weight when other skills are optional.' : 'Only the share of selected skills found in the resume is available for this run.'} Verify gaps with the candidate. Use this score to guide your review. You make the hiring decision.</p></details>`;
+    `<details class="info"><summary>How matching works</summary><p>${bundle.label === 'Hybrid' ? 'We check the skills you chose and look for related work. Examples count more than lists, and stars give extra weight to must-haves. Related work alone can score up to 5%. It never counts as a skill match.' : 'Only the share of selected skills found in the resume is available for this run.'} Verify gaps with the candidate. Use this score to guide your review. You make the hiring decision.</p></details>`;
   function evidenceRows() {
     return (
       selected.evidence
@@ -225,6 +225,7 @@ export default function ({ parentElement, data: d, setTriggerValue, onReview }) 
       ['simulate', 'What if?'],
       ['feedback', 'Reviewer feedback'],
     ])}
+    ${bundle.label === 'Hybrid' && r.work_areas?.length ? `<div class="keynote">${icon('evidence', 18)}<div><b>Related areas</b><p>${h(r.work_areas.join(' · '))}</p>${r.covered === 0 ? '<p>We found no direct match for your selected skills. Check the resume before giving credit.</p>' : ''}</div></div>` : ''}
     ${r.context_hits?.length ? `<details class="info"><summary>Related work mentioned in this resume</summary><p>${h(r.context_hits.join(', '))}</p></details>` : ''}
     <div class="row between wrap toolrow"><div class="segments">${['All', 'Applied', 'Listed', 'Gaps'].map((t) => `<button class="${t === evidenceFilter ? 'on' : ''}" data-filter="${t}">${{ Applied: 'Examples', Listed: 'Listed only', Gaps: 'Not found' }[t] || t}</button>`).join('')}</div>
       <div class="row wrap">${resumeButton(r)}${go('github', icon('github', 16) + 'GitHub check', 'link')}${go('interview', icon('interview', 16) + 'Interview questions', 'small')}</div>
@@ -271,7 +272,7 @@ export default function ({ parentElement, data: d, setTriggerValue, onReview }) 
             .toUpperCase(),
         )}</span><div><button class="person" data-go="evidence" data-pick="${r.id}">${h(fileTitle(r.name))}</button><small class="cvId">${h(r.candidate)}</small></div></div><div class="mobileResume">${resumeButton(r, 'link')}</div></td>
         <td><b class="number">${pct(r.score)}</b><div class="rMeter"><span style="width:${pct(r.score)}"></span></div></td>
-        <td>${r.covered} / ${skills.length}</td><td>${must.length ? `${skills.filter((s, i) => must.includes(s) && r.levels[i] !== '0').length} / ${must.length}` : r.applied}</td>
+        <td>${r.covered} / ${skills.length}${!r.covered && r.score > 0 ? '<small> · Related work only</small>' : ''}</td><td>${must.length ? `${skills.filter((s, i) => must.includes(s) && r.levels[i] !== '0').length} / ${must.length}` : r.applied}</td>
         <td class="gaps" title="${h(gaps.join(', '))}">${h(label)}</td>
         <td><div class="row cvActions">${resumeButton(r)}${go('evidence', 'Review ' + icon('arrow', 14), 'link', r.id)}</div></td></tr>`;
         })

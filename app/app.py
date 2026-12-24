@@ -1451,6 +1451,7 @@ def review_row(row):
             "evidence",
             "levels",
             "context_hits",
+            "work_areas",
             "priority_total",
             "priority_hits",
             "priority_used",

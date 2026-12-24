@@ -1,55 +1,62 @@
-# HireLens Next ranking validation
+# HireLens ranking checks
 
-**The 75–80% target remains open.** The primary comparison is a balanced test with five suitable and five unsuitable resumes per job. The full pools are also reported. The three rows describe different questions. Keep them separate.
+On the same 76 balanced jobs, the average number of relevant resumes in the first five rose from **2.94 to 3.19**. This is a comparison on a public benchmark used during development. A fresh review is still needed to estimate how well HireLens works on new hiring pools.
 
-Precision@5 means the average fraction of the first five candidates that match the chosen definition of relevance. A score of 80% would mean four matching resumes in the top five on average. A candidate's match percentage in the app is a ranking score, not this metric or a probability of success.
+## Results
 
-| Test | Jobs | Random | Prior release | New head alone | This release | 95% interval for release | Best possible |
-| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
-| Five Good Fit and five No Fit | 76 | 50.00% | 55.16% | 58.84% | 58.84% | 54.70% to 63.05% | 100.00% |
-| Good Fit only, full pools | 221 | 21.92% | 24.50% | 24.05% | 24.23% | 20.00% to 28.82% | 40.36% |
-| Good Fit or Potential Fit, full pools | 221 | 52.97% | 59.05% | 61.22% | 61.67% | 57.79% to 65.53% | 91.49% |
+Precision@5 is the average share of relevant resumes in the top five for each job. The percentage shown beside a candidate in the app is a ranking score. It does not estimate the chance of getting hired.
 
-For the balanced test, the new release averaged **2.94 of five** good fits. Repeating the draw 100 times per job gave a mean of 58.98% for the release and 57.65% for the prior version. The repeated draws are a check on sampling sensitivity, not additional jobs.
+| Candidate pool and relevance rule | Jobs | Random order | Prior ranker | Current ranker |
+| --- | ---: | ---: | ---: | ---: |
+| Five Good Fit and five No Fit, fixed sample | 76 | 50.00% | 58.84% | **63.73%** |
+| Same jobs, mean across 100 draws per job | 76 | 50.00% | 58.98% | **61.36%** |
+| Full pools, Good Fit only | 221 | 21.92% | 24.23% | **26.61%** |
+| Full pools, Good Fit or Potential Fit | 221 | 52.97% | 61.67% | **63.81%** |
 
-## Evaluation design
+The fixed comparison improved on 25 jobs, tied on 43 and declined on 8. The gain was **4.89 percentage points**, with a paired 95% bootstrap interval of +1.43 to +8.43 points. The interval for the new score was 59.22% to 68.30%. Resampling whole jobs 10,000 times measures sampling variation. It cannot account for reused resumes or for choosing a method after reviewing the benchmark. The 100 draws reuse the same jobs.
 
-- External labels come from [cnamuangtoun/resume-job-description-fit](https://huggingface.co/datasets/cnamuangtoun/resume-job-description-fit/tree/08978e21714984bb417547d2c0f9b477f5298163). Both files are used solely for evaluation. We fitted no parameters on this source. This is a local evaluation against external labels. The labeler qualifications, independence of the original labels and actual hiring outcomes have not been verified. No third-party audit was conducted.
-- Group identical job descriptions. Collapse repeated identical resume text within a job. Drop six conflicting job/resume labels, then require at least ten different resumes per job. The resulting 221 jobs contain 7,182 pairs and 635 distinct normalized resume texts. No exact normalized job or resume text overlapped with the earlier IT dataset when case and non-word characters were removed. Reuse of resumes across different jobs and similar templates is possible.
-- In the balanced test, 76 jobs had at least five Good Fit and five No Fit resumes. Exclude Potential Fit for this comparison only. Take the first five per class in a fixed hash order, independently of model scores. Every candidate is scored separately. No identifying filename, upload sequence or label is passed as a feature. Hash order is used for sample selection only.
-- In the full pools, 120 jobs contain zero Good Fit resumes and only 82 contain five or more. That limits strict precision to 40.36% even with perfect ordering. The broader test counts Potential Fit too. A possible match still requires a review.
-- Run the same skill extraction and scoring code as the app with no manual edits. These data are already text, so this test excludes document conversion. Five jobs without detected skills receive an all-candidate tie. In the app they require a manual skill selection. No balanced job had this issue. Abort on a model fallback.
-- Count each job equally, awarding expected fractional credit for scores tied at six decimal places. The UI keeps upload order for ties. Jobs with no positives count as zero. Random is mean positive prevalence. The maximum is the mean of min(5, number of relevant resumes) divided by five. The percentile interval resamples whole jobs 10,000 times. It does not account for every dependency between jobs, and it is not an interval for the difference between models.
-- Results are descriptive. This public test is now inspected. Freeze the next version before testing on newly collected, independent jobs. Avoid using these same labels to tune the model and then calling the resulting score independent.
+On the separate 66-job IT regression set, Precision@5 rose from **57.27% to 60.91%**. These 660 pairs were excluded from fitting. Earlier development had already examined that split.
+
+[Current results and paired changes](results/external/current.json) · [Prior results](results/external/v3.json) · [IT results](results/regression.json) · [Prior IT results](results/regression_v3.json)
 
 ## What changed
 
-The earlier IT training split contains 264 jobs. Two had no auto-selected skills. The new head used 262 jobs with 2,622 labeled pairs. For each job it learned to order a positive resume above a negative one using regularized pairwise logistic loss, with nonnegative weights constrained to sum to one. The fitted coefficients reached the configured bounds. This is a constrained ranking layer on top of a fixed MiniLM encoder. It is not a fine-tuned language model.
+- The [new work evidence model](../app/work_weights.json) used **3,302 labeled pairs across 330 IT jobs**. It includes the 264 training jobs and 66 former development jobs from the [IT study](README.md). Two training jobs with no automatically selected skills still provide work terms. This increases the training count through a refit on existing data. It adds no new human reviews.
+- For each job, the [training script](fit_work.py) compares suitable and unsuitable resumes from the same pool. It learns separate, nonnegative weights for terms in context and terms in examples of work. Each job has equal weight. The loss is pairwise logistic with an L2 penalty. The existing MiniLM encoder and [five-signal layer](../app/ranking_weights.json) remain fixed. That earlier layer used 2,622 pairs.
+- The app compares distinct approved terms across [41 work areas](../app/work_areas.json). For example, Oracle and PostgreSQL both relate to databases. Experience with one never marks the other as found. The review screen names up to three shared areas, each with at least two distinct terms on each side.
+- The learned IT component matters more for jobs similar to the 22 training role profiles. For unfamiliar roles its weight drops to zero. The same resume and job get the same score regardless of the other applicants. Candidate names, filenames, dates and feedback are excluded from the new features.
+- Matching and scoring are implemented in [matching.py](../app/matching.py) and [work_match.py](../app/work_match.py). The work areas, limits and blend rules are engineering choices. The ranking uses the skill list, examples, selected job terms and semantic similarity. Check the original resume before acting on a score.
 
-1. Keep the strongest supporting example per skill. Separate denials and reduce credit for a basic claim. Check the source text when a resume contradicts itself.
-2. Compare deduplicated skill names and work terms using MiniLM. The five coefficients are 35% semantic similarity, 25% strength of skill examples, 5% skill presence, 17% role words and 18% role words in work examples. Skill evidence and presence give priority to starred skills. Supplied stars are editable.
-3. The new head alone lost ground on the older regression sample. The release also uses the older role vocabulary fitted on the IT training split. This contributes up to half of the intermediate score when enough job terms have training support. Each distinct matched term receives credit once per component.
-4. With must-haves, the final mix is 54% of that intermediate result plus 46% from must-have evidence. The latter considers both presence and work examples. A resume with no selected skill earns zero. A list-only resume receives a discount and has a maximum score of 57%. No threshold automatically removes or rejects a candidate.
+### Scoring details
 
-The vocabulary is limited. Rare skills, languages, roles and informal wording may be missed. Automatic must-have detection is approximate, especially for mixed required and optional statements. Job words can also come from company descriptions. Review and correct them before screening. The app’s fallback counts skills only. That mode ignores stars and the work-example ranking rules.
+The original five signals use 35% MiniLM similarity, 25% example strength, 5% skill coverage, 17% job terms and 18% terms in action statements. Each skill uses its strongest positive passage. A basic claim gets less credit. Repeating the same term does not increase its count.
 
-## Regression check on the old study
+For each work area, subtract 0.6 from the number of distinct terms and floor at zero. Compare these profiles by cosine similarity. That component is worth up to 65% of the initial blend and fades when the job has few area terms. The learned work model can then contribute up to 70%, depending on how closely the job resembles a training role and how many terms have training support. With starred skills, reserve 30% of the result for those skills, weighting their presence at 40% and their examples at 60%. Stars also affect the original skill signals.
 
-The old IT test split had been examined during earlier development. On those 66 jobs, the prior release scored 58.03%, the new head alone 49.70% and this release 57.27%. This is a small decline relative to the old version. The role vocabulary was retained to limit the regression. This split cannot substantiate an independent performance claim.
+A list without examples gets a discount and a 57% cap. With no direct skills, related work can earn at most 5% and requires a shared area. An explicit denial blocks this indirect score. Direct scores below 10% are compressed into the range above 5% through 10% to keep them ahead of indirect matches. If model loading fails, the app shows skill coverage alone.
+
+## Evaluation design
+
+The [public data](https://huggingface.co/datasets/cnamuangtoun/resume-job-description-fit/tree/08978e21714984bb417547d2c0f9b477f5298163) supplied the external labels. Neither CSV entered the weight fit. We inspected the results while developing the approach, so these numbers cannot establish independent validation, hiring accuracy or the 75–80% target. The source reviewers and real hiring outcomes have not been verified.
+
+1. Group identical job descriptions, collapse duplicate resume texts within a job and remove six conflicting labels. Require ten or more distinct resumes per job. The 221 jobs contain 7,182 pairs and 635 distinct normalized resume texts. There was no exact normalized text overlap with the IT training data. Similar templates and repeated resumes across jobs remain possible.
+2. For the balanced sample, require at least five Good Fit and five No Fit resumes. Use the first five from each class in the same fixed hash order as before. Potential Fit resumes remain in full-pool evaluation. In 120 full pools there are no Good Fit resumes, limiting even perfect strict ranking to 40.36% on average.
+3. Run the app's text extraction and ranking without manual edits. This test starts with text and does not check PDF or Word conversion. Five jobs with no detected skills receive an all-candidate tie. None occurred in the balanced sample. A model fallback stops the benchmark.
+4. Weight jobs equally and give fractional credit for ties at six decimal places. Count jobs with no relevant resumes as zero. Do not pool individual candidates across jobs.
 
 ## Reproduce locally
 
-Run in the activated project environment. The default output is under `output/`. The first three commands download checksum-pinned public CSVs unless you pass `--directory PATH` pointing to the folder with `train.csv` and `test.csv`. The last two accept `--archive PATH` for the [earlier IT study](README.md). Each script runs in its own process.
+Run from the repository root with dependencies installed. The scripts verify the public input files against pinned checksums. For offline use, supply `--archive PATH` for the IT archive or `--directory PATH` for the folder containing both external CSVs.
 
 ```bash
-python -m evaluation.independent --previous
-python -m evaluation.independent --evidence-only
-python -m evaluation.independent
+python -m evaluation.fit_work --refit
+python -m evaluation.independent --compare-v3
 python -m evaluation.regression
-python -m evaluation.fit_evidence
+python -m unittest discover -s tests
+python verify.py
 ```
 
-The fit command writes a separate file. It leaves live scores unchanged. Snapshots include [the prior version](results/external/previous.json), [new head alone](results/external/evidence.json), [this release](results/external/current.json), [IT regression](results/regression.json) and [the learned weights](../app/ranking_weights.json). Rounding and hardware can shift close ties.
+The first command writes `output/work_weights.json` for comparison with the bundled model. Omit `--refit` to use training jobs alone. The benchmark uses the bundled weights. Use `--v3` for the previous scorer alone. The older `--previous` and `--evidence-only` switches reproduce historical experiments.
 
 ## Use fresh independent reviews
 

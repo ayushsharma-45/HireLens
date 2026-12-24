@@ -1,4 +1,10 @@
-# HireLens Next release checks
+# HireLens release checks
+
+The work-area update passed 98 automated tests and all 16 fictional resume and job comparisons on Linux with Python 3.12. A local Streamlit browser run covered sample ranking, must-haves, filtering, comparison, related areas, a simulated skill example, a DOCX job description, a PDF resume and reviewer feedback.
+
+See [ranking checks](evaluation/VALIDATION.md) for the public benchmark and its limits. The figures below describe earlier releases.
+
+## Previous release
 
 Tested locally on Linux with Python 3.12, CPU inference, the bundled React build and cached transformer files. All examples use fictional candidates.
 

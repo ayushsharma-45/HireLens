@@ -13,23 +13,27 @@ def main():
     p.add_argument("--archive")
     p.add_argument("--out", type=Path, default=Path("output/regression.json"))
     args = p.parse_args()
-    report = {}
     records = data.read(args.archive)
-    for subset in ("dev", "test"):
-        results = []
-        missing = 0
-        for part, j, g in records:
-            if part != subset:
-                continue
-            s, ok = score_group(
-                j["job_title"] + "\n" + j["text"], [r[1] for r in g], False
-            )
-            results.append(metrics.top_k([r[2] for r in g], s))
-            missing += int(not ok)
-        report[subset] = dict(
-            jobs=len(results), no_skills=missing, **metrics.means(np.array(results))
+    # The final work ranker uses development for refitting. Report only jobs
+    # outside that fit, keeping old snapshots available for comparison.
+    results = []
+    missing = 0
+    for part, j, g in records:
+        if part != "test":
+            continue
+        s, ok = score_group(
+            j["job_title"] + "\n" + j["text"], [r[1] for r in g], False
         )
-        print(subset, report[subset], flush=True)
+        results.append(metrics.top_k([r[2] for r in g], s))
+        missing += int(not ok)
+    report = {
+        "test": {
+            "jobs": len(results),
+            "no_skills": missing,
+            **metrics.means(np.array(results)),
+        }
+    }
+    print("test", report["test"], flush=True)
     args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_text(json.dumps(report, indent=2) + "\n")
 
