@@ -9,6 +9,7 @@ from functools import lru_cache
 import analytics_core as core
 import reading
 import role_context as rc
+import work_match
 
 # Work vocabulary supplements the editable skill list for semantic matching.
 EXTRA = set(
@@ -159,7 +160,7 @@ def terms_for(pages, mention):
         for s in mention(line):
             skillset.setdefault(s, None)
     topics = list(dict.fromkeys(list(skillset)[:45] + list(found)[:80]))
-    return set(found), used, ", ".join(topics)
+    return set(found), used, tuple(topics)
 
 
 def weighted(values, skills, must):
@@ -185,14 +186,15 @@ def vectorize(encoder, strings):
     return vectors
 
 
-def features(rows, docs, skills, encoder, mention):
+def features(rows, docs, skills, encoder, mention, profiles=None):
     import numpy as np
 
     terms = docs[0].get("context") or []
     must = set(docs[0].get("priorities") or []) & set(skills)
-    profiles = [terms_for(doc["pages"], mention) for doc in docs]
+    if profiles is None:
+        profiles = [terms_for(doc["pages"], mention) for doc in docs]
     query = ", ".join(skills + list(terms))
-    embeddings = vectorize(encoder, [query] + [t for _, _, t in profiles])
+    embeddings = vectorize(encoder, [query] + [", ".join(t) for _, _, t in profiles])
     vectors = embeddings[1:] @ embeddings[0]
     out = []
     wt = {t: (0.35 if t in BROAD else 1.0) for t in terms}
@@ -255,8 +257,23 @@ def score(row, vec, w, role=(0.0, 0.0)):
     return float(min(1, max(0, value)))
 
 
-def rank(rows, docs, skills, encoder, mention):
+def rank_v3(rows, docs, skills, encoder, mention):
     mat = features(rows, docs, skills, encoder, mention)
     for row, vec, doc in zip(rows, mat, docs):
         role = role_match(doc.get("context") or [], doc["pages"])
         row["score"] = score(row, vec, weights(), role)
+
+
+def rank(rows, docs, skills, encoder, mention):
+    profiles = [terms_for(doc["pages"], mention) for doc in docs]
+    mat = features(rows, docs, skills, encoder, mention, profiles)
+    context = docs[0].get("context") or []
+    job = work_match.profile([*skills, *context])
+    share = work_match.training_support(skills, context)
+    for row, vec, doc, (_, used, topics) in zip(rows, mat, docs, profiles):
+        sentences = rc.concepts("\n".join(doc["pages"]))
+        work = work_match.work_score(context, sentences, used, share)
+        alignment = work_match.related(job, work_match.profile(topics))
+        row["work_areas"] = alignment[2]
+        base = sum(x * y for x, y in zip(vec, weights()))
+        row["score"] = work_match.combine(row, base, work, alignment)
